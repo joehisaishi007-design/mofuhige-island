@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<title>もふひげ島ぐらし</title>
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="もふひげ島">
+<meta name="format-detection" content="telephone=no">
+<link rel="apple-touch-icon" href="icon.png">
+<link rel="icon" href="icon.png">
+<link rel="manifest" href="manifest.json">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Mochiy+Pop+One&family=Zen+Maru+Gothic:wght@500;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css?my60f7ff">
+</head>
+<body>
+<noscript>JavaScriptを オンにしてください。</noscript>
+<div id="app">
+  <canvas id="view" aria-label="ゲーム画面"></canvas>
+
+  <div id="hud" hidden>
+    <div class="hud-tl">
+      <div id="clock" class="patch">
+        <span id="clk-icon" class="sun"></span>
+        <b id="clk-time">8:00</b>
+        <span id="clk-day">1日目</span>
+      </div>
+      <div id="honey" class="patch"><span class="pot"></span><b id="honey-n">0</b></div>
+      <div id="saved" aria-hidden="true">セーブ</div>
+    </div>
+    <div class="hud-tr">
+      <button class="hbtn" id="btn-bag" type="button" aria-label="もちもの"><svg viewBox="0 0 32 32"><path d="M10 11V9a6 6 0 0 1 12 0v2"/><path d="M6 11h20l-1.5 15a3 3 0 0 1-3 2.7h-11a3 3 0 0 1-3-2.7z"/><path d="M12 16v2m8-2v2"/></svg><span>もちもの</span><kbd class="kh" data-act="bag"></kbd></button>
+      <button class="hbtn" id="btn-task" type="button" aria-label="もくひょう"><svg viewBox="0 0 32 32"><rect x="6" y="5" width="20" height="23" rx="3"/><path d="M11 12l2 2 4-4M11 20l2 2 4-4M20 13h2M20 21h2"/></svg><span>もくひょう</span><i id="task-dot" hidden></i><kbd class="kh" data-act="note"></kbd></button>
+      <button class="hbtn" id="btn-dex" type="button" aria-label="ずかん"><svg viewBox="0 0 32 32"><path d="M5 7c4-2 8-2 11 1 3-3 7-3 11-1v18c-4-2-8-2-11 1-3-3-7-3-11-1z"/><path d="M16 8v18"/></svg><span>ずかん</span><kbd class="kh" data-act="dex"></kbd></button>
+      <button class="hbtn" id="btn-map" type="button" aria-label="海図"><svg viewBox="0 0 32 32"><path d="M4 8l8-3 8 3 8-3v19l-8 3-8-3-8 3z"/><path d="M12 5v19M20 8v19"/></svg><span>海図</span><kbd class="kh" data-act="rot"></kbd></button>
+      <button class="hbtn" id="btn-menu" type="button" aria-label="メニュー"><svg viewBox="0 0 32 32"><circle cx="16" cy="16" r="4"/><path d="M16 4v4M16 24v4M4 16h4M24 16h4M7.5 7.5l2.8 2.8M21.7 21.7l2.8 2.8M7.5 24.5l2.8-2.8M21.7 10.3l2.8-2.8"/></svg><span>メニュー</span><kbd class="kh" data-act="menu"></kbd></button>
+      <button class="hbtn" id="btn-save" type="button" aria-label="セーブ"><svg viewBox="0 0 32 32"><path d="M6 6h17l4 4v16H6z"/><path d="M11 6v7h10V6M11 26v-8h11v8"/></svg><span>セーブ</span><kbd class="kh" data-act="save"></kbd></button>
+    </div>
+    <button id="hint" class="patch" type="button"><span class="hint-k">もくひょう</span><span id="hint-text"></span></button>
+    <div id="tag" hidden></div>
+    <div id="bang" hidden>!</div>
+    <div id="stick-zone"></div>
+    <div id="stick" hidden><div id="stick-knob"></div></div>
+    <button id="btn-a" type="button" disabled><span id="a-label"></span><kbd class="kh" data-act="act"></kbd></button>
+    <div id="dev-bar" hidden></div>
+    <div class="side-btns">
+      <button id="btn-deco" class="sbtn" type="button">かざる<kbd class="kh" data-act="rot"></kbd></button>
+      <button id="net-chip" class="sbtn" type="button" hidden></button>
+      <button id="btn-emo" class="sbtn" type="button">しぐさ<kbd class="kh" data-act="emo"></kbd></button>
+      <button id="btn-sit" class="sbtn" type="button">すわる<kbd class="kh" data-act="sit"></kbd></button>
+      <button id="btn-up" class="sbtn" type="button">見あげる<kbd class="kh" data-act="sky"></kbd></button>
+      <button id="btn-eye" class="sbtn" type="button">くま目線<kbd class="kh" data-act="eye"></kbd></button>
+    </div>
+    <div id="isle-card" hidden><small></small><b></b><span></span></div>
+    <div id="toasts" aria-live="polite"></div>
+    <div id="keys"></div>
+  </div>
+
+  <div id="dialog" hidden>
+    <div id="dlg-name"></div>
+    <p id="dlg-text"></p>
+    <div id="dlg-next"></div>
+  </div>
+  <div id="choices" hidden></div>
+
+  <div id="panel" hidden>
+    <div class="sheet patch" role="dialog" aria-modal="true">
+      <header><h2 id="panel-title"></h2><button id="panel-close" type="button" aria-label="とじる">×<kbd class="kh" data-act="cancel"></kbd></button></header>
+      <div id="panel-tabs" class="tabs"></div>
+      <div id="panel-body"></div>
+    </div>
+  </div>
+
+  <div id="place-bar" hidden>
+    <span id="place-text"></span>
+    <button id="place-rot" type="button">まわす<kbd class="kh" data-act="rot"></kbd></button>
+    <button id="place-ok" type="button" class="primary">ここに置く<kbd class="kh" data-act="act"></kbd></button>
+    <button id="place-cancel" type="button">やめる<kbd class="kh" data-act="cancel"></kbd></button>
+  </div>
+
+  <div id="deco-bar" class="dock" hidden>
+    <span id="deco-text"></span>
+    <button id="deco-ok" type="button" class="primary"><span>置く</span><kbd class="kh" data-act="act"></kbd></button>
+    <button id="deco-rot" type="button">まわす<kbd class="kh" data-act="rot"></kbd></button>
+    <button id="deco-store" type="button">しまう<kbd class="kh" data-act="note"></kbd></button>
+    <button id="deco-bag" type="button">かぐを出す<kbd class="kh" data-act="bag"></kbd></button>
+    <button id="deco-style" type="button">壁紙・ゆか<kbd class="kh" data-act="dex"></kbd></button>
+    <button id="deco-end" type="button"><span>おわる</span><kbd class="kh" data-act="cancel"></kbd></button>
+  </div>
+  <div id="eye-bar" class="dock" hidden>
+    <span class="lookhint">なぞって 見まわす</span>
+    <button id="eye-up" type="button">見あげる<kbd class="kh" data-act="sky"></kbd></button>
+    <button id="eye-sit" type="button">すわる・立つ<kbd class="kh" data-act="sit"></kbd></button>
+    <button id="eye-clean" type="button">けしきだけ<kbd class="kh" data-act="dex"></kbd></button>
+    <button id="eye-end" type="button" class="primary">もどる<kbd class="kh" data-act="eye"></kbd></button>
+  </div>
+
+  <div id="title">
+    <div class="logo">
+      <p class="logo-sub">くまと なかまの のんびり島ライフ</p>
+      <h1><span>も</span><span>ふ</span><span>ひ</span><span>げ</span><span class="k">島</span><span>ぐ</span><span>ら</span><span>し</span></h1>
+    </div>
+    <div class="title-btns">
+      <button id="t-continue" type="button" class="big primary" hidden>つづきから</button>
+      <button id="t-new" type="button" class="big">はじめから</button>
+      <button id="t-saves" type="button" class="big">セーブデータ (3つ)</button>
+      <button id="t-ctrl" type="button" class="tlink">そうさの せってい</button>
+      <p id="t-load">じゅんび中…</p>
+    </div>
+  </div>
+
+  <div id="credits" hidden>
+    <div class="credits-in">
+      <p class="c-small">島びらきフェスティバル</p>
+      <h2>おめでとう!</h2>
+      <p id="credits-text"></p>
+      <button id="credits-ok" type="button" class="big primary">島ぐらしを つづける</button>
+    </div>
+  </div>
+  <div id="fade"></div>
+</div>
+
+<script>window.THREE || document.write('<script src="vendor/three.min.js"><\/script>');</script>
+<script src="compat.js?my60f7ff"></script>
+<script src="three.js?my60f7ff"></script>
+<script src="peer.js?my60f7ff"></script>
+<script src="app.js?my60f7ff"></script>
+</body>
+</html>

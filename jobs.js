@@ -81,13 +81,13 @@ const Jobs = {
     if (this.run !== g) return; c.setTransform(g.r, 0, 0, g.r, 0, 0); c.fillStyle = "#3a2620"; c.fillRect(0, 0, this.cv.width, this.cv.height); c.setTransform(g.r * g.k, 0, 0, g.r * g.k, g.ox * g.r, g.oy * g.r);
     c.save(); JD.rr(c, 0, 0, g.W, g.H, 18); c.clip(); g.draw(c); for (const s of g.sparks) { s.l -= dt; s.vy += 260 * dt; s.x += s.vx * dt; s.y += s.vy * dt; c.globalAlpha = clamp(s.l * 2, 0, 1); c.fillStyle = s.c; c.beginPath(); c.arc(s.x, s.y, 3.4, 0, TAU); c.fill(); } c.globalAlpha = 1; g.sparks = g.sparks.filter(s => s.l > 0); c.restore();
     JD.t(c, `${g.em} ${g.name}`, 4, -26, 17, "#fff6e2", "left"); if (g.lim) { JD.rr(c, 4, -12, g.W - 8, 7, 4); c.fillStyle = "#ffffff30"; c.fill(); const q = clamp(1 - g.t / g.lim, 0, 1); JD.rr(c, 4, -12, Math.max(7, (g.W - 8) * q), 7, 4); c.fillStyle = q < 0.2 ? "#ff7a5a" : "#7ad07a"; c.fill(); } JD.t(c, g.info ? g.info() : `${Math.round(g.score())}点`, g.W - 4, -26, 15, "#ffd98a", "right");
-    if ((g.mt -= dt) > 0) { c.globalAlpha = clamp(g.mt * 3, 0, 1); JD.t(c, g.msg, g.W / 2, 34, 21, g.mc, "center", 5); c.globalAlpha = 1; }
+    if ((g.mt -= dt) > 0) { c.globalAlpha = clamp(g.mt * 3, 0, 1); JD.t(c, g.msg, g.W / 2, g.my || 34, Math.min(21, 330 / Math.max(1, g.msg.length)), g.mc, "center", 5); c.globalAlpha = 1; }
     if (g.over) { c.fillStyle = "rgba(40,22,14,.62)"; JD.rr(c, 0, 0, g.W, g.H, 18); c.fill(); const s = Math.min(1, g.et * 3), v = Math.round(g.sc * Math.min(1, g.et * 1.4)); JD.t(c, "おつかれさま!", g.W / 2, 160, 24, "#fff6e2", "center", 5); JD.t(c, `${v}点`, g.W / 2, 220, 54 * s + 1, "#ffd24a", "center", 8); JD.t(c, "★".repeat(g.sc >= 90 ? 3 : g.sc >= 70 ? 2 : g.sc >= 40 ? 1 : 0) || "またチャレンジ!", g.W / 2, 280, 32, "#ffb84a", "center", 5); }
   },
 };
 /* えがく どうぐ */
 const JD = {
-  rr(c, x, y, w, H, r) { c.beginPath(); r = Math.min(r, w / 2, H / 2); c.moveTo(x + r, y); c.arcTo(x + w, y, x + w, y + H, r); c.arcTo(x + w, y + H, x, y + H, r); c.arcTo(x, y + H, x, y, r); c.arcTo(x, y, x + w, y, r); c.closePath(); },
+  rr(c, x, y, w, H, r) { c.beginPath(); r = Math.max(0, Math.min(r, w / 2, H / 2)); c.moveTo(x + r, y); c.arcTo(x + w, y, x + w, y + H, r); c.arcTo(x + w, y + H, x, y + H, r); c.arcTo(x, y + H, x, y, r); c.arcTo(x, y, x + w, y, r); c.closePath(); },
   box(c, x, y, w, H, r, f, s, lw = 3) { this.rr(c, x, y, w, H, r); if (f) { c.fillStyle = f; c.fill(); } if (s) { c.strokeStyle = s; c.lineWidth = lw; c.stroke(); } },
   t(c, s, x, y, z, f = "#4a2817", a = "center", o = 0) { c.font = `900 ${z}px "Zen Maru Gothic","Hiragino Maru Gothic ProN","Noto Sans CJK JP",sans-serif`; c.textAlign = a; c.textBaseline = "middle"; if (o) { c.lineJoin = "round"; c.lineWidth = o; c.strokeStyle = "#3a2018"; c.strokeText(s, x, y); } c.fillStyle = f; c.fillText(s, x, y); },
   o(c, x, y, r, f, s, lw = 3) { c.beginPath(); c.arc(x, y, r, 0, TAU); if (f) { c.fillStyle = f; c.fill(); } if (s) { c.strokeStyle = s; c.lineWidth = lw; c.stroke(); } },

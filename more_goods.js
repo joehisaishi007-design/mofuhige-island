@@ -3,7 +3,7 @@
 const GOODS = {
   // [id, 名前, 島, ねだん, ききめ, せつめい]
   foods: [
-    ["sata", "サーターアンダギー", "home", 130, "speed", "ぱっくり われた 笑顔の ドーナツ。"],
+    ["sata", "ちんすこう", "home", 130, "speed", "ほろほろ くずれる 島の 焼きがし。おちゃに ぴったり。"],
     ["okizenzai", "沖縄ぜんざい", "home", 190, "luck", "かき氷の 下に あまい 金時豆と 白玉。"],
     ["warabi", "わらびもち", "kyoto", 210, "luck", "きなこ ふわり、ぷるぷる ひんやり。"],
     ["nishin", "にしんそば", "kyoto", 260, "speed", "あまからい にしんが 一本 どーんと。"],
@@ -78,7 +78,7 @@ const GOODS = {
     const F = (id, ware, eat) => { CROP_MODEL[id] = () => bake(G([...ware(), ...eat()]), MAT.flat); Meal.WARE[id] = ware().length; };
     const skew = (z, y, f, l = 0.36) => [stick(TUBE, 0xe0c090, [-l, y, z], [l * 0.9, y, z], 0.011), ...f(z, y)];
 
-    F("sata", () => plate(0xc8a070, 0.95, 0xa07848), () => [[-0.14, 0.13, 0.05], [0.14, 0.13, 0.07], [0, 0.13, -0.14], [0.01, 0.29, 0]].flatMap(([x, y, z], i) => [s(0xa8622c, [x, y, z], [0.125, 0.115, 0.125], [0, i, 0], 0.2), ...ring(3, (a, k) => s(0xe8b060, [x + Math.cos(a + i) * 0.045, y + 0.075, z + Math.sin(a + i) * 0.045], [0.052, 0.042, 0.022], [0, -a - i, 0.5], 0)), s(0xf0c47a, [x, y + 0.095, z], [0.034, 0.028, 0.034], 0, 0)]));
+    F("sata", () => [lt(0x3f8aa8, [[0, 0], [0.24, 0], [0.36, 0.05], [0.35, 0.07], [0.24, 0.03], [0, 0.03]]), ...ring(12, a => s(0xf0e6cc, [Math.cos(a) * 0.32, 0.058, Math.sin(a) * 0.32], [0.022, 0.006, 0.022], 0, 0))], () => [[-0.13, 0.085, 0.04, 0xe8c078, 0.2], [0.0, 0.085, -0.02, 0xf0d090, 0.05], [0.13, 0.085, 0.05, 0x9a6a9a, -0.15], [-0.06, 0.16, 0.02, 0xd8a45c, 0.4], [0.08, 0.16, 0.03, 0xf0d090, -0.35]].flatMap(([x, y, z, c, r]) => { const g = new T.Group(); g.position.set(x, y, z); g.rotation.y = r; g.add(s(c, [0, 0, 0], [0.058, 0.04, 0.17], 0, 0.15), ...[-2, -1, 0, 1, 2].flatMap(k => [s(c, [0.05, 0, k * 0.058], [0.022, 0.034, 0.032], 0, 0.1), s(c, [-0.05, 0, k * 0.058], [0.022, 0.034, 0.032], 0, 0.1)]), ...[-1, 0, 1].map(k => stick(TUBE, darken(c, 0.8), [-0.03, 0.036, k * 0.055], [0.03, 0.036, k * 0.055], 0.006))); return g; }));
     F("okizenzai", () => bowl(0xcfe8f0, 0x6ab0c8, 0.92), () => [...sc(18, 0.24, (x, z, i) => s(i % 2 ? 0x7a3034 : 0x8f3c3c, [x, 0.24, z], [0.045, 0.03, 0.032], [0, i, 0], 0)), P("cone", 0xf6fbff, { p: [0, 0.43, 0], s: [0.235, 0.36, 0.235], ao: 0.05 }), ...sc(34, 0.21, (x, z, i) => s(i % 3 ? 0xffffff : 0xe4f2fa, [x, 0.27 + (0.235 - Math.hypot(x, z)) * 1.35, z], [0.034, 0.024, 0.034], [0.4, i, 0], 0)), ...[[0.17, 0.27, 0.14], [0.05, 0.27, 0.215], [-0.12, 0.27, 0.18]].map(p => s(0xffffff, p, [0.052, 0.045, 0.052], 0, 0.05))]);
     F("warabi", () => [...tray(0x4a3228, 0.62, 0.44), bx(0x3a6a4c, 0, 0.062, 0, 0.5, 0.012, 0.34)], () => [...[[-0.15, 0.12, -0.06], [0, 0.12, -0.08], [0.15, 0.12, -0.05], [-0.08, 0.12, 0.08], [0.08, 0.12, 0.09], [0.0, 0.21, 0.0]].flatMap(([x, y, z], i) => [P("box", 0xd8b070, { p: [x, y, z], s: [0.12, 0.1, 0.12], r: [0, i * 0.7, 0], ao: 0.15 }), ...sc(7, 0.055, (a, b, k) => s(k % 2 ? 0xe8c88a : 0xb88a48, [x + a, y + 0.052, z + b], [0.017, 0.008, 0.017], 0, 0))]), ...[0, 1, 2, 3, 4].map(i => stick(LO, 0x3a1c14, [-0.1 + i * 0.045, 0.265 - Math.abs(i - 2) * 0.022, -0.03 + (i % 2) * 0.04], [-0.055 + i * 0.045, 0.265 - Math.abs(i - 1) * 0.022, -0.03 + ((i + 1) % 2) * 0.04], 0.014, 0.012, 0))]);
     F("nishin", () => bowl(0x2f3f5a, 0xe8e0d0), () => [cy(0x6a3c20, 0, 0.215, 0, 0.29, 0.03, 0), ...noodle(0xa88e6e, 0.228), s(0x5a3a26, [0.0, 0.268, 0], [0.27, 0.038, 0.075], [0, 0.5, 0], 0.15), ...[0, 1, 2, 3, 4].map(i => s(0xb09a80, [Math.cos(0.5) * (-0.17 + i * 0.085), 0.3, -Math.sin(0.5) * (-0.17 + i * 0.085)], [0.012, 0.008, 0.058], [0, 0.5, 0], 0)), P(BLADE, 0x8a6a4a, { p: [0.265, 0.29, -0.145], s: [0.07, 0.02, 0.07], r: [0, 0.5, 0], ao: 0 }), ...negi(9, 0.07, 0.262, -0.1, 0.16)]);
@@ -149,3 +149,5 @@ const GOODS = {
 function coil3(pts, c, r0, r1, n = 14) { const cv = new T.CatmullRomCurve3(pts.map(p => new T.Vector3(...p))), q = []; for (let i = 0; i < n; i++) { const a = cv.getPoint(i / n), b = cv.getPoint((i + 1) / n), u = i / n; q.push(stick("sphereLo", c, [a.x, a.y, a.z], [b.x, b.y, b.z], lerp(r0, r1, u), lerp(r0, r1, u + 1 / n), 0)); } return q; }
 // ひらたい 料理の アイコンは ななめ上から うつす
 function iconTilt(id, mesh, holder) { const it = ITEMS[id]; const fu = it && it.cat === "furn" && !(FURN[id] || {}).wall; if (!it || !(fu || it.cat === "food" || it.cat === "crop" || it.cat === "spec")) return; mesh.updateMatrixWorld(!0); const z = new T.Box3().setFromObject(mesh).getSize(new T.Vector3()), k = z.y / Math.max(z.x, z.z, 0.01); if (k < 0.62) holder.rotation.x = lerp(0.68, fu ? 0.2 : 0.46, clamp((k - 0.2) / 0.42, 0, 1)); }
+// もう 焼きかためた かたちは、もういちど 焼かない (きえてしまうため)
+function isBaked(o) { let b = !1; o.traverse(m => { if (m.isMesh && m.userData.col === void 0 && m.geometry.attributes.color) b = !0; }); return b; }

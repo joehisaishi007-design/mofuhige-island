@@ -5,6 +5,7 @@ const OKI_G = [
   { id: "kuro", name: "くろしおの 海", sub: "片道 1日", days: 1, hrs: 0, fuel: 3, ship: 1, tint: 0x3f7fb8 },
   { id: "taiyo", name: "とおい 大海原", sub: "片道 3日", days: 3, hrs: 0, fuel: 7, ship: 2, tint: 0x2f5f9a },
   { id: "kori", name: "こおりの 海", sub: "片道 5日", days: 5, hrs: 0, fuel: 10, ship: 2, gear: 1, tint: 0xb8dce8 },
+  { id: "sango", name: "さんごの 海", sub: "片道 2日", days: 2, hrs: 0, fuel: 5, ship: 1, tint: 0x5fd8d0 },
 ];
 const OKI_SHIP = [{ name: "くまの小舟", cap: 40, cost: 0, desc: "きんかい だけ。" }, { name: "漁船 くま丸", cap: 120, cost: 8000, desc: "くろしおの海まで 行ける。あみも 大きい。" }, { name: "遠洋まぐろ漁船 大くま丸", cap: 400, cost: 45000, desc: "どんな 遠い海へも。" }];
 // id, 名前, 漁場, とりかた(line=つり net=ひとりあみ herd=むれ), 時間[から,まで], ねだん, 長さ, 色1, 色2, 強さ/数, ついか, せつめい
@@ -12,9 +13,9 @@ const OKI_F = [
   ["o_iwashi", "マイワシ", ["kin", "kuro"], "herd", [4, 11], 22, 0.3, 0x4f7fa0, 0xe4eef2, 60, {}, "きらきら 大きな むれ。朝が ねらいめ。"],
   ["o_saba", "マサバ", ["kin"], "net", [0, 24], 60, 0.46, 0x3f7f8a, 0xeef2ee, 14, {}, "せなかの もようが 波みたい。"],
   ["o_surume", "スルメイカ", ["kin", "kuro"], "net", [19, 5], 90, 0.5, 0xb8584a, 0xf0d0c4, 14, { squid: 1 }, "夜、船の あかりに あつまる。"],
-  ["o_tachiuo", "タチウオ", ["kin"], "line", [17, 6], 420, 1.1, 0xd8e4ec, 0xffffff, 2, { eel: 1 }, "立って およぐ 銀の 刀。夕方から 夜。"],
+  ["o_tachiuo", "ドラゴン タチウオ", ["kin"], "line", [17, 6], 420, 1.1, 0xd8e4ec, 0xffffff, 2, { eel: 1 }, "立って およぐ 銀の 刀。夕方から 夜。"],
   ["o_buri", "ブリ", ["kin", "kuro"], "line", [5, 12], 680, 0.95, 0x4f7f7a, 0xf2f0dc, 3, {}, "出世する 魚。朝の 海で。"],
-  ["o_sanma", "サンマ", ["kuro"], "herd", [18, 5], 48, 0.42, 0x3f6f9a, 0xeef4f6, 50, {}, "秋の夜、あかりに むらがる。"],
+  ["o_sanma", "大漁 サンマ", ["kuro"], "herd", [18, 5], 48, 0.42, 0x3f6f9a, 0xeef4f6, 50, {}, "秋の夜、あかりに むらがる。"],
   ["o_binnaga", "ビンナガ", ["kuro", "taiyo"], "line", [5, 17], 900, 0.95, 0x3f5f86, 0xe4eaee, 3, {}, "長い むなびれの まぐろ。"],
   ["o_kihada", "キハダマグロ", ["kuro", "taiyo"], "line", [9, 17], 1500, 1.2, 0x4f6f7a, 0xf2e29a, 4, {}, "黄色い ひれ。昼に うかんでくる。"],
   ["o_honmaguro", "大ものの ホンマグロ", ["taiyo"], "line", [3, 9], 5200, 1.7, 0x25344f, 0xdde4ea, 6, {}, "夜あけの 海の「黒い ダイヤ」。"],
@@ -23,9 +24,20 @@ const OKI_F = [
   ["o_akaika", "アカイカ", ["taiyo"], "net", [20, 5], 260, 0.8, 0xa83a3a, 0xe8b0a0, 16, { squid: 1 }, "遠い海の 夜の イカ。"],
   ["o_okiami", "ナンキョクオキアミ", ["kori"], "herd", [5, 20], 26, 0.2, 0xf08a6a, 0xf6c0a8, 120, { shrimp: 1 }, "海を ピンクに そめる 小さな 命。クジラの ごはん。"],
   ["o_mero", "マジェランアイナメ", ["kori"], "line", [18, 7], 4200, 1.3, 0x5a5a5e, 0xa8a8a8, 5, {}, "深い海から 夜に。とろける 白身。"],
+  ["o_oodai", "大マダイ", ["kin"], "line", [6, 18], 820, 0.85, 0xe8707a, 0xfae0dc, 3, {}, "おめでたい 日の 主役。明るい 時間に。"],
+  ["o_shirasu", "シラス", ["kin"], "herd", [4, 14], 9, 0.12, 0xf0f4f4, 0xffffff, 150, {}, "すきとおった 小さな 魚の 大ぐんだん。"],
+  ["o_katsuo", "一本づり カツオ", ["kuro"], "line", [5, 11], 560, 0.8, 0x2f4a78, 0xe4eaee, 2, {}, "朝の 海で、つぎつぎ 食いつく。"],
+  ["o_kinme", "キンメダイ", ["kuro"], "line", [18, 6], 1250, 0.55, 0xe83a34, 0xf08a70, 3, {}, "深い海の 金色の 目。夜に 上がってくる。"],
+  ["o_akaman", "アカマンボウ", ["taiyo"], "line", [8, 18], 2100, 1.1, 0xd86a78, 0x8a9ac8, 4, {}, "まんまるで 水玉。じつは からだが あたたかい 魚。"],
+  ["o_zuwai", "大きな ズワイガニ", ["kori"], "net", [0, 24], 680, 0.6, 0xd8743a, 0xf0b890, 9, { kani: 1 }, "ながい 足に みっしり。"],
+  ["o_gt", "ロウニンアジ", ["sango"], "line", [5, 10], 1900, 1.2, 0x8a9aa4, 0xe8ecee, 5, {}, "さんごの 海の 力じまん。朝が しょうぶ。"],
+  ["o_isomaguro", "イソマグロ", ["sango"], "line", [15, 20], 1700, 1.2, 0x5a7a9a, 0xdfe6ea, 4, {}, "夕方、さんごの ふちを ぐるぐる。"],
+  ["o_kue", "クエ", ["sango", "kuro"], "line", [18, 5], 2900, 1.1, 0x7a6248, 0xc8b08a, 5, {}, "夜の 岩あなの ぬし。まぼろしの 高級魚。"],
+  ["o_gurukun", "グルクンの 大ぐんだん", ["sango"], "herd", [6, 17], 42, 0.35, 0x3a9ad8, 0xf08a90, 70, {}, "青と 赤の 川が ながれるみたい。"],
+  ["o_kobu", "コブシメ", ["sango"], "net", [17, 6], 340, 0.6, 0xc8956a, 0xf0dcc0, 10, { squid: 1 }, "からだの もようを つぎつぎ かえる 海の えかき。"],
   ["o_koori", "コオリウオ", ["kori"], "net", [0, 24], 520, 0.6, 0xc8dce8, 0xf4faff, 10, {}, "血が とうめい! つめたい海の ふしぎな魚。"],
 ];
-const OKI_BIG = { kin: [["g_iruka", [6, 18]], ["g_mambo", [10, 16]], ["g_umigame", [0, 24]]], kuro: [["g_jinbei", [9, 17]], ["g_manta", [6, 18]], ["g_shachi", [0, 24]], ["g_shumoku", [18, 6]]], taiyo: [["g_makko", [18, 7]], ["g_zatou", [5, 12]], ["g_daiou", [21, 4]], ["g_ryugu", [0, 5]]], kori: [["g_shironaga", [6, 18]], ["g_shiroiruka", [8, 18]], ["g_shachi", [0, 24]], ["g_todo", [5, 20]]] };
+const OKI_BIG = { sango: [["g_jugon", [8, 17]], ["g_manta", [6, 18]], ["g_umigame", [0, 24]], ["g_iruka", [5, 19]]], kin: [["g_iruka", [6, 18]], ["g_mambo", [10, 16]], ["g_umigame", [0, 24]]], kuro: [["g_jinbei", [9, 17]], ["g_manta", [6, 18]], ["g_shachi", [0, 24]], ["g_shumoku", [18, 6]]], taiyo: [["g_makko", [18, 7]], ["g_zatou", [5, 12]], ["g_daiou", [21, 4]], ["g_ryugu", [0, 5]]], kori: [["g_shironaga", [6, 18]], ["g_shiroiruka", [8, 18]], ["g_shachi", [0, 24]], ["g_todo", [5, 20]]] };
 KEEP.g_shironaga = { id: "g_shironaga", name: "シロナガスクジラ", kind: "zatou", len: 8, c1: 0x5f86a8, c2: 0xa8c4d4, need: 3, desc: "地球で いちばん 大きな いきもの。オキアミを 1日に 何トンも 食べる。", co: "sea" };
 ITEMS.g_shironaga = { name: "シロナガスクジラ", cat: "keep", price: 0, desc: KEEP.g_shironaga.desc };
 const OKI_PAT = [
@@ -124,6 +136,12 @@ const Oki = {
     if (g.id === "kori") for (let i = 0; i < 16; i++) { const a = i / 16 * TAU + r() * 0.3, d = 40 + r() * 16, s = 1.5 + r() * 3.4; q.push(P("sphere", 0xeaf6fb, { p: [Math.sin(a) * d, -0.2, Math.cos(a) * d], s: [s * 1.4, s * 0.5, s * 1.1], ao: 0.1 }), P("cone", 0xf6fcff, { p: [Math.sin(a) * d + r(), s * 0.75, Math.cos(a) * d], s: [s * 0.7, s * 1.5, s * 0.6], r: [0, r() * 3, 0.1], ao: 0.1 }), P("cone", 0xc8e6f2, { p: [Math.sin(a) * d - s * 0.6, s * 0.4, Math.cos(a) * d + 0.5], s: [s * 0.5, s * 0.9, s * 0.5], r: [0, r() * 3, -0.12], ao: 0.1 })); }
     if (g.id === "kori") for (let i = 0; i < 9; i++) { const a = r() * TAU, d = 9 + r() * 26; q.push(P("cyl", 0xf0f9fc, { p: [Math.sin(a) * d, WATER_Y + 0.03, Math.cos(a) * d], s: [0.7 + r(), 0.12, 0.6 + r()], ao: 0 })); }
     if (g.id === "kin") for (let i = 0; i < 5; i++) { const a = i / 5 * TAU, d = 43 + r() * 6; q.push(P("sphere", 0x9a9a92, { p: [Math.sin(a) * d, 0, Math.cos(a) * d], s: [2 + r() * 2, 1.6 + r() * 2, 2], ao: 0.2 }), P("sphere", 0x5f9a4a, { p: [Math.sin(a) * d, 1.9 + r(), Math.cos(a) * d], s: [1.4, 0.7, 1.3], ao: 0.1 })); }
+    if (g.id === "sango") { // さんごしょう と ヤシの 小島
+      const reef = Array.from({ length: 13 }, (_, i) => { const a = i / 13 * TAU + r() * 0.35, d = 11 + (i % 3) * 9 + r() * 4; return [Math.sin(a) * d, Math.cos(a) * d, 2.6 + r() * 2.6]; });
+      for (const [k, c, op] of [[1.55, 0x7fe8e0, 0.3], [1.12, 0xa8f4e4, 0.4], [0.62, 0xf6f0cc, 0.42]]) for (const [x, z, s] of reef) { const m = new T.Mesh(new T.CircleGeometry(1, 40), new T.MeshBasicMaterial({ color: c, transparent: !0, opacity: op, depthWrite: !1 })); m.rotation.x = -Math.PI / 2; m.position.set(x, WATER_Y + 0.012 + k * 0.002, z); m.scale.set(s * k * 1.25, s * k * 0.85, 1); m.renderOrder = 2; G1.add(m); }
+      for (const [x0, z0, s] of reef) for (let i = 0; i < 9; i++) { const a = r() * TAU, d = Math.sqrt(r()) * s * 0.95, x = x0 + Math.cos(a) * d * 1.2, z = z0 + Math.sin(a) * d * 0.8, c = [0xf47a8a, 0xf6b04a, 0xb07ae0, 0xf49ac8, 0x5ac8b0, 0xf4e08a][i % 6]; if (i % 3 === 0) q.push(P("sphere", c, { p: [x, WATER_Y - 0.03, z], s: [0.42, 0.2, 0.36], ao: 0.12 }), P("sphere", mulHex(c, 1.15), { p: [x + 0.2, WATER_Y, z + 0.18], s: [0.24, 0.17, 0.22], ao: 0.1 })); else if (i % 3 === 1) for (let k = 0; k < 6; k++) { const b = k / 6 * TAU; q.push(stick("sphereLo", c, [x, WATER_Y - 0.15, z], [x + Math.cos(b) * 0.3, WATER_Y + 0.14 + (k % 2) * 0.09, z + Math.sin(b) * 0.26], 0.07, 0.05, 0)); } else q.push(P("cyl", c, { p: [x, WATER_Y + 0.05, z], s: [0.44, 0.05, 0.36], ao: 0.1 }), P("cyl", mulHex(c, 0.85), { p: [x + 0.16, WATER_Y + 0.13, z + 0.08], s: [0.3, 0.045, 0.25], ao: 0 })); }
+      for (let i = 0; i < 6; i++) { const a = i / 6 * TAU + 0.3, d = 44 + r() * 6, x = Math.sin(a) * d, z = Math.cos(a) * d; q.push(P("sphere", 0xf8ecc8, { p: [x, -0.25, z], s: [4 + r() * 2, 0.9, 3.2 + r()], ao: 0.1 }), P("sphere", 0x7ac05a, { p: [x, 0.35, z], s: [2.2, 0.5, 1.8], ao: 0.1 })); for (let k = 0; k < 2; k++) { const px = x + k * 1.6 - 0.8, l = 0.5 - k; q.push(stick(TUBE, 0xa8845a, [px, 0.4, z], [px + l * 0.8, 3.4 + k * 0.5, z], 0.16, 0.1)); for (let j = 0; j < 7; j++) { const b = j / 7 * TAU; q.push(stick(BLADE, 0x4fa04a, [px + l * 0.8, 3.45 + k * 0.5, z], [px + l * 0.8 + Math.cos(b) * 1.5, 3 + k * 0.5, z + Math.sin(b) * 1.5], 0.24, 0.05, 0)); } } }
+    }
     for (let i = 0; i < 12; i++) { const a = i / 12 * TAU, d = this.R + 1.5; q.push(P("sphere", i % 2 ? 0xf07030 : 0xfaf6ee, { p: [Math.sin(a) * d, WATER_Y + 0.14, Math.cos(a) * d], s: 0.3, ao: 0 })); }
     G1.add(bake(G(q), MAT.flat)); Game.scene.add(G1);
     this.birds || (this.birds = [0, 1, 2, 3, 4].map(() => { const b = new T.Group(), m = bake(G([P("sphere", 0xffffff, { s: [0.07, 0.06, 0.2], ao: 0 }), P("sphere", 0xf0a83c, { p: [0, 0, 0.21], s: [0.02, 0.02, 0.05], ao: 0 })]), MAT.flat); b.add(m); b.w = [-1, 1].map(s => { const w = bake(G([P("sphere", 0xf4f8fa, { p: [s * 0.2, 0, 0], s: [0.22, 0.02, 0.08], ao: 0 })]), MAT.flat); b.add(w); return w; }); Game.scene.add(b); b.visible = !1; return b; }));
@@ -346,7 +364,7 @@ const Oki = {
   for (const [id, name, at, kind, hrs, price, len, c1, c2, pow, ex, desc] of OKI_F) { const f = { id, name, zone: "oki", time: "all", w: 0, price, c1, c2, len, desc, ...ex }; Oki.F[id] = { ...f, at, kind, hrs, pow }; FISH.push(f); ITEMS[id] = { name, cat: "fish", price, desc: `${desc} (沖の漁)` }; }
   DEX_TOTAL += OKI_F.length;
   const T1 = Net.on, ok = n => Oki.on && Oki.on.trip === n;
-  T1.oki = async (f, [gi, n, m]) => { gi = Net.num(gi, 0, 3) | 0; const g = OKI_G[gi]; if (!["play", "sit"].includes(Game.mode) || Game.busy || UI.panelOpen || UI.talking || Room.on || Place.on) { UI.toast(`${f.name}が 沖の漁に さそっている (いまは 行けない)`); return; } Game.sit && Game.standUp(); Game.mode = "dialog"; const a = await UI.ask(f.name, `${g.name}へ 漁に 行こう! 食料は まかせて。(${g.sub})`, ["いっしょに 行く!", "こんどね"], { voice: 1.8 }); Game.mode = "play"; if (a === 0) { if (Game.ride) { Game.ride = null; Game.S.proj.boat && Game.moorAt("home"); } await Oki.depart(gi, !0, { n, m: Net.num(m, 0, 1440), by: f.id }); } };
+  T1.oki = async (f, [gi, n, m]) => { gi = Net.num(gi, 0, 4) | 0; const g = OKI_G[gi]; if (!["play", "sit"].includes(Game.mode) || Game.busy || UI.panelOpen || UI.talking || Room.on || Place.on) { UI.toast(`${f.name}が 沖の漁に さそっている (いまは 行けない)`); return; } Game.sit && Game.standUp(); Game.mode = "dialog"; const a = await UI.ask(f.name, `${g.name}へ 漁に 行こう! 食料は まかせて。(${g.sub})`, ["いっしょに 行く!", "こんどね"], { voice: 1.8 }); Game.mode = "play"; if (a === 0) { if (Game.ride) { Game.ride = null; Game.S.proj.boat && Game.moorAt("home"); } await Oki.depart(gi, !0, { n, m: Net.num(m, 0, 1440), by: f.id }); } };
   T1.okiend = (f, [n]) => { if (ok(n) && !Oki.on.host) Oki.home("船長と いっしょに 港へ もどろう"); };
   T1.okiwait = (f, [n, m]) => { if (ok(n) && Game.mode !== "cut") { UI.panelOpen && UI.closePanel(); Oki.skip(Net.num(m, 0, 1500)); } };
   T1.okihold = (f, [n, id]) => { if (ok(n) && Oki.on.host) { const s = Oki.on.sch.find(s => s.id === id); if (s) s.held = 14; } };

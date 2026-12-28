@@ -123,6 +123,6 @@ const Grp = (t, a) => G([t].flat(5).filter(Boolean), a);
   wrapFn(Game, "findTarget", function (f) { const r = f(); if (!r || r.type !== "folk" || Place.on || !this.isle) return r; const p = this.player; for (const d of Inn.D) if (d.isle === this.isle.id && d.sp && Math.hypot(d.sp[0] - p.x, d.sp[1] - p.z) < 0.7) return { type: "innact", k: d.id, label: d.label, tag: d.name, run: d.go, x: d.sp[0], y: 2, z: d.sp[1] - 0.6 }; return r; });
   wrapFn(Game, "actMore", function (f, [t]) { return t.type === "innact" ? t.run(t) : f(); });
   wrapFn(Night, "tick", function (f, [dt]) { f(); Inn.tick(dt); });
-  wrapFn(World, "updateLight", function (f, [t, ...r]) { return Place.on && Place.on.inn && Place.on.id !== "lift" ? f(11, ...r) : f(); });
+  wrapFn(World, "updateLight", function (f, [t, ...r]) { return Place.on && Place.on.inn && Place.on.id !== "lift" ? f(Place.on.inn.hr || 11, ...r) : f(); });
   wrapFn(Place, "drop", function (f) { Inn.mv = null; Inn.dy = 0; return f(); });
 }

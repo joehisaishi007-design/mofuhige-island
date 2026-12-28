@@ -123,7 +123,7 @@
   let wt = 0; wrapFn(Game, "tickFx", function (f, [dt]) {
     for (const id in Rd.A) { const g = Rd.A[id].g, u = g && g.visible && g.userData; if (u && u.gd && u.gd.run) u.gd.st.speed = Rd.on && Rd.on.id === id ? Rd.L[id].v : 0; } f();
     for (const id in Rd.A) { const g = Rd.A[id].g, u = g && g.visible && g.userData; if (!u || Rd.on && Rd.on.id === id) { if (u && u.gd && u.gd.jin) u.gd.rig.armL.rotation.x = u.gd.rig.armR.rotation.x = 0.75; continue; } if (Rd.L[id].k === "road") Rd.rest(g); else if (Rd.L[id].k === "air") Rd.park(id); }
-    if (Rd.on && (wt -= dt) < 0) { wt = 0.6; const p = this.player, L = Rd.on.wv || (Rd.on.wv = new Set()); for (const n of [...(this.npcs || []), ...(this.guests || [])]) if (n && n.st && !L.has(n) && Math.hypot(n.x - p.x, n.z - p.z) < 5.5) { L.add(n); doAct(n.st, "wave", 2); if (L.size % 2) this.emote(n, "♪", 1.4); break; } }
+    if (Rd.on && (wt -= dt) < 0) { wt = 0.6; const p = this.player, L = Rd.on.wv || (Rd.on.wv = new Set()); for (const n of [...(this.npcs || []), ...(this.folk || [])]) if (n && n.st && !L.has(n) && Math.hypot(n.x - p.x, n.z - p.z) < 5.5) { L.add(n); doAct(n.st, "wave", 2); if (L.size % 2) this.emote(n, "♪", 1.4); break; } }
   });
-  { const t = TASKS.findIndex(q => q.id === "ride8"), n = () => Object.keys(Rd.L).length; TASKS.splice(t + 1, 0, { id: "rideall", name: "のりものに ぜんぶ のる", honey: 20000, test: a => Object.keys(a.rides || {}).length >= n(), prog: a => [Math.min(n(), Object.keys(a.rides || {}).length), n()] }); }
+  { const t = TASKS.findIndex(q => q.id === "ride8"); TASKS.splice(t + 1, 0, { id: "rideall", name: "のりものに ぜんぶ のる", honey: 20000, test: a => Rd.num(a) >= Rd.all(), prog: a => [Rd.num(a), Rd.all()] }); }
 }

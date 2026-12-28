@@ -64,6 +64,7 @@ const GOODS = {
   ],
   items(food, furn) { const r = {}; for (const [id, n, isle, p, fx, d] of this.foods) r[id] = food(n, p, fx, isle, d); for (const [id, n, , p, d] of this.furn) r[id] = furn(n, p, d); return r; },
   install() {
+    LAND.egypt.b.push(["mosque", 11, 14, 1, 0, 6.6, 4.8, 6]); // モスク (形は rooms2.js)
     const HP = Math.PI / 2, S = "sphere", C = "cyl", LO = "sphereLo";
     const s = (c, p, z, r, ao = 0.1) => P(S, c, { p, s: z, r, ao }), cy = (c, x, y, z, r, H, ao = 0.1, r2) => P(C, c, { p: [x, y, z], s: [r, H, r2 || r], ao }), bx = (c, x, y, z, w, H, d, ry = 0, rz = 0, ao = 0.08) => P("box", c, { p: [x, y, z], s: [w, H, d], r: [0, ry, rz], ao });
     const ring = (n, f) => Array.from({ length: n }, (_, i) => f(i / n * TAU, i)), sc = (n, q, f) => Array.from({ length: n }, (_, i) => { const a = i * 2.4, r = Math.sqrt((i + 0.5) / n) * q; return f(Math.cos(a) * r, Math.sin(a) * r, i, a); });

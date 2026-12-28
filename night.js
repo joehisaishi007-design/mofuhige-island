@@ -37,6 +37,7 @@ const Night = {
   land(k) {
     const L = World.lands[k]; if (!L || !L.done || L.lit) return; L.lit = 1; const tr = new Set(World.trees.map(t => t.body)), base = this.mat("town"), bx = new T.Box3();
     for (const g of [L.far, L.near]) for (const o of g.children) { let q = 0; o.traverse(x => { if (x.isMesh && !x.isInstancedMesh && x.material === MAT.flat && !tr.has(x)) q = 1; }); if (!q) continue; bx.setFromObject(o); const H = bx.max.y, W = Math.max(bx.max.x - bx.min.x, bx.max.z - bx.min.z); this.put(o, H > 4.6 && W < 30 ? this.mat("big" + Math.round(H / 3), 0xffc98a, 0.42, 1.1, 0.75, H) : base); }
+    for (const g of L.lamps || []) if (g.color !== undefined && g.sprite.scale.x > 1.9) { g.op *= 0.45; g.z += 0.8; }
     for (const d of Land.D) if (d.isle === k) this.mark(d);
   },
   mark(d) {

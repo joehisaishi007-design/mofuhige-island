@@ -37,6 +37,11 @@ const SHUN_CROPS = [
   ["sh_blauwe", "ブルーベリー", "dutch", [7, 8, 9], 220, "cluster", 0x4a5fa6, 0x6a9a54, "オランダの 夏の ベリー。"],
   ["sh_spruit", "芽キャベツ", "dutch", [10, 11, 12, 1, 2, 3], 160, "cluster", 0x7cb255, 0x5a8a3c, "霜に あたると あまい。"],
   ["sh_boerenkool", "ちりめんケール", "dutch", [11, 12, 1, 2], 140, "leafy", 0x3f7a44, 0x5a9a58, "スタンポットに かかせない。"],
+  ["sh_baerlauch", "くまの にらねぎ", "germany", [3, 4, 5], 170, "leafy", 0x4f9a3f, 0x8ac860, "ドイツ語で「くまの ねぎ」。冬ねむから 起きた くまが 食べるんだって。"],
+  ["sh_rhabarber", "ルバーブ", "germany", [4, 5, 6], 190, "bunch", 0xd8506a, 0x6fae4c, "すっぱい 赤い くき。ケーキに ぴったり。"],
+  ["sh_pfiffer", "アンズだけ", "germany", [6, 7, 8, 9], 620, "mush", 0xf0a830, 0xf6d88a, "もみの森の 黄金の きのこ。"],
+  ["sh_zwetsch", "ツヴェチュゲ", "germany", [8, 9, 10], 210, "cluster", 0x5a3a7a, 0x6a9a4a, "秋の 細長い むらさきの プラム。"],
+  ["sh_feldsalat", "フェルトザラート", "germany", [10, 11, 12, 1, 2, 3], 150, "leafy", 0x3f8a3a, 0x6fae52, "雪の下でも 育つ 冬の サラダ。"],
   ["sh_molokhia", "モロヘイヤ", "egypt", [5, 6, 7, 8, 9], 140, "leafy", 0x4a8a3a, 0x6aa850, "王さまの やさい。ねばねば。"],
   ["sh_zakuro", "ざくろ", "egypt", [9, 10, 11], 260, "round", 0xc03a34, 0xe8a04a, "つぶつぶ ルビーの 実。"],
   ["sh_egichigo", "ナイルの いちご", "egypt", [12, 1, 2, 3, 4], 230, "berry", 0xd8322e, 0x5aa04a, "エジプトは 冬に いちごが とれる。"],
@@ -99,6 +104,8 @@ const SHUN_DISHES = [
   ["sd_omelette", "トリュフの オムレツ", "sh_truffe", 7200, [0xf6d860, 0x2e2622, 0xf6e6a0], "けずりたてを たっぷり。"],
   ["sd_asperge", "ホワイトアスパラの オランデーズ", "sh_asperge", 2600, [0xfaf3e2, 0xf6d860, 0xe0a08a], "バターソースと ハムで。春だけの ごちそう。"],
   ["sd_stamppot", "ケールの スタンポット", "sh_boerenkool", 520, [0xe8d8a0, 0x3f7a44, 0xa84a34], "ソーセージを のせて。"],
+  ["sd_zwetsch", "プラムの ケーキ", "sh_zwetsch", 740, [0xe8c080, 0x7a4a8a, 0xf6e6c0], "ならべて やいた 秋の おやつ。"],
+  ["sd_rhabarber", "ルバーブの メレンゲケーキ", "sh_rhabarber", 700, [0xf0c878, 0xf08aa0, 0xfaf6ea], "あまずっぱくて ふわふわ。"],
   ["sd_molokhia", "モロヘイヤの スープ", "sh_molokhia", 500, [0x3f7a34, 0xf2e3c4, 0x6aa850], "クレオパトラも 食べたかも。"],
   ["sd_shanghai", "上海がにの すがたむし", "sh_shanghai", 4600, [0xd86a2e, 0xf0b060, 0x4a8a3a], "手を つかって たべよう。"],
   ["sd_anzu", "あんずたけの クリームに", "sh_anzutake", 1500, [0xf6ead2, 0xf0a830, 0x5a9a4a], "ディルを そえて。"],
@@ -146,12 +153,12 @@ const SHUN_GOODS = [
   ["sg_yusheng", "ユーシェン", "singapore", [1, 2], 780, "plate", [0xf08a4a, 0xfaf6ea, 0x5aa04a], "「ローヘイ!」高く まぜて えんぎよく。"],
   ["sg_mooncakes", "ランタンの 雪月餅", "singapore", [9], 460, "mochi", [0xf6e0ea, 0xc8e0b0, 0xe8a0b8], "ひんやり もちもちの 月餅。"],
   // ガーコ船長の 世界市 (島が ない 国の 季節もの)
-  ["sw_spargel", "ドイツの シュパーゲル", "w_de", [4, 5, 6], 980, "asp", [0xfaf3e2, 0xf6d860, 0xe0a08a], "ホワイトアスパラガス。6月24日の 聖ヨハネの日まで。"],
-  ["sw_weisswurst", "白ソーセージ", "w_de", [3, 4, 5, 6, 7, 8], 560, "sausage", [0xf2e6da, 0xe8d6c4, 0xf6cf45], "ミュンヘンの 朝ごはん。お昼の かねまでに。"],
-  ["sw_nurnberg", "ニュルンベルク ソーセージ", "w_de", [9, 10, 11, 12], 520, "sausage", [0xb8683a, 0x9a5028, 0xf6cf45], "ゆびくらいの 小さな やきソーセージ。"],
-  ["sw_gruenkohl", "グリュンコールと ピンケル", "w_de", [1, 2, 11], 620, "sausage", [0x8a3a2e, 0x3f6f3a, 0xe8d8a0], "北ドイツの 冬。寒さで あまくなる ケール。"],
-  ["sw_zwiebel", "たまねぎケーキ", "w_de", [9, 10], 420, "pie", [0xe8c070, 0xf6e6b8, 0x8a5a34], "ぶどうの しゅうかく祭の おとも。"],
-  ["sw_stollen", "シュトレン", "w_de", [11, 12], 640, "roll", [0xfaf6ee, 0xd9a860, 0xa83a3a], "クリスマスを 待ちながら うすく 切って。"],
+  ["sw_spargel", "ドイツの シュパーゲル", "germany", [4, 5, 6], 980, "asp", [0xfaf3e2, 0xf6d860, 0xe0a08a], "ホワイトアスパラガス。6月24日の 聖ヨハネの日まで。"],
+  ["sw_weisswurst", "白ソーセージ", "germany", [3, 4, 5, 6, 7, 8], 560, "sausage", [0xf2e6da, 0xe8d6c4, 0xf6cf45], "ミュンヘンの 朝ごはん。お昼の かねまでに。"],
+  ["sw_nurnberg", "ニュルンベルク ソーセージ", "germany", [9, 10, 11, 12], 520, "sausage", [0xb8683a, 0x9a5028, 0xf6cf45], "ゆびくらいの 小さな やきソーセージ。"],
+  ["sw_gruenkohl", "グリュンコールと ピンケル", "germany", [1, 2, 11], 620, "sausage", [0x8a3a2e, 0x3f6f3a, 0xe8d8a0], "北ドイツの 冬。寒さで あまくなる ケール。"],
+  ["sw_zwiebel", "たまねぎケーキ", "germany", [9, 10], 420, "pie", [0xe8c070, 0xf6e6b8, 0x8a5a34], "ぶどうの しゅうかく祭の おとも。"],
+  ["sw_stollen", "シュトレン", "germany", [11, 12], 640, "roll", [0xfaf6ee, 0xd9a860, 0xa83a3a], "クリスマスを 待ちながら うすく 切って。"],
   ["sw_calsot", "カルソッツ", "w_es", [1, 2, 3], 480, "asp", [0xf6f0e0, 0x6a8a4a, 0xd8703a], "カタルーニャの ねぎやき まつり。"],
   ["sw_jamon", "どんぐり生ハム", "w_es", [1, 2, 3, 10, 11, 12], 1900, "plate", [0xa8343a, 0xe8b0a8, 0xfaf0e0], "どんぐりを 食べた ぶたの ごちそう。"],
   ["sw_semla", "セムラ", "w_se", [1, 2, 3], 380, "balls", [0xc78a4a, 0xfaf6ee, 0xe8c890], "カルダモンの パンに クリーム。"],
@@ -168,7 +175,7 @@ const SHUN_GOODS = [
   ["sw_songkran", "マンゴーと もち米", "w_th", [3, 4, 5, 6], 420, "plate", [0xf6a820, 0xfaf6ee, 0x5a9a4a], "水かけまつりの 季節の おやつ。"],
   ["sw_goldmango", "愛文マンゴーの かき氷", "w_tw", [6, 7, 8], 560, "bowl", [0xf4f8fa, 0xf6a820, 0xf6c840], "台湾の 夏の 山もり。"],
 ];
-const SHUN_REG = { w_de: "ドイツ", w_es: "スペイン", w_se: "スウェーデン", w_kr: "韓国", w_vn: "ベトナム", w_uk: "イギリス", w_ch: "スイス", w_th: "タイ", w_tw: "台湾" };
+const SHUN_REG = { w_es: "スペイン", w_se: "スウェーデン", w_kr: "韓国", w_vn: "ベトナム", w_uk: "イギリス", w_ch: "スイス", w_th: "タイ", w_tw: "台湾" };
 const Shun = {
   C: {}, D: {}, E: {}, LIM: 5,
   reg(k) { return ISLE[k] ? ISLE[k].name : SHUN_REG[k] || "よその国"; },

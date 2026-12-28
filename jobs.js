@@ -37,7 +37,7 @@ const Jobs = {
         for (const o of JOBS) { const ok = j.cert[o.cert], r = this.rank(o.id), x = j.xp[o.id] || 0, nx = this.RK[r];
           rows.append(h("div", { class: "row" }, h("div", { class: "job-i" }, o.em), h("div", { class: "r-main" }, h("h3", null, o.name, ok ? h("span", { class: "tagc" }, `${this.RN[r - 1]}`) : null), h("p", null, ok ? `${o.desc} さいこう ${j.best[o.id] || 0}点${nx ? `・あと ${nx - x}回で ${this.RN[r]}` : ""}` : `${o.desc} 「${JOB_CERT[o.cert].name}」の 認定証が ひつよう。`)), ok ? this.btn("はたらく", () => this.start(o.id), 0, 1) : this.btn("講習", () => this.lesson(o.cert)))); }
       } else if (t === "cert") {
-        for (const k in JOB_CERT) rows.append(h("div", { class: "row" + (j.cert[k] ? " done" : "") }, h("span", { class: "check" }), h("div", { class: "r-main" }, h("h3", null, `${JOB_CERT[k].name} 認定証`), h("p", null, j.cert[k] ? `${j.cert[k]}日目に とった` : "講習 → クイズ → 実技で もらえる")), this.btn(j.cert[k] ? "ふくしゅう" : "講習を うける", () => this.lesson(k), 0, !j.cert[k])));
+        for (const k in JOB_CERT) rows.append(h("div", { class: "row" + (j.cert[k] ? " done got" : "") }, h("span", { class: "check" }), h("div", { class: "r-main" }, h("h3", null, `${JOB_CERT[k].name} 認定証`), h("p", null, j.cert[k] ? `${j.cert[k]}日目に とった` : "講習 → クイズ → 実技で もらえる")), this.btn(j.cert[k] ? "ふくしゅう" : "講習を うける", () => this.lesson(k), 0, !j.cert[k])));
       } else {
         b.append(h("p", { class: "note" }, `しごとメダル ${j.med}まい。しごとの ランクが 上がると、その しごとならではの ものが 交換できます。`));
         for (const o of JOBS) { rows.append(h("p", { class: "h3" }, `${o.em} ${o.name}`)); const r = this.rank(o.id), ok = j.cert[o.cert] && (j.xp[o.id] || 0) > 0;

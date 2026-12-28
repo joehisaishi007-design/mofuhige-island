@@ -133,7 +133,8 @@ const Land = {
 };
 Land.init();
 {
-  wrapFn(World, "heightAt", (f, [x, z]) => Place.in(x, z) ? Place.on.y : f());
+  wrapFn(World, "heightAt", (f, [x, z]) => !Place.gen && Place.in(x, z) ? Place.on.y : f());
+  for (const n of ["growLands", "finishLand"]) wrapFn(World, n, f => { const g = Place.gen; Place.gen = 1; try { return f(); } finally { Place.gen = g; } });
   const b0 = blockedAt; blockedAt = function (x, z, r) { return Place.in(x, z) ? !!Place.on.blocked(x - Place.on.x, z - Place.on.z, r) : b0(x, z, r); };
   wrapFn(Game, "findTarget", function (f) { return Place.on ? Place.on.target(this.player) : f(); });
   const spot = d => { if (d.sp) return d.sp; const z0 = d.Z + d.d / 2 + 0.9; let q = [d.X, z0 + 0.6]; for (let r = 0; r < 6; r += 0.4) { let ok = 0; for (const s of [0, 1, -1, 2, -2]) if (!b0(d.X + s, z0 + r, 0.3)) { q = [d.X + s, z0 + r]; ok = 1; break; } if (ok) break; } return d.sp = q; };

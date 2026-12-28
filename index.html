@@ -129,6 +129,16 @@
 <script src="compat.js?my60f7ff"></script>
 <script src="three.js?my60f7ff"></script>
 <script src="peer.js?my60f7ff"></script>
+<script>
+/* ちがう回線どうしを つなぐための 中継サーバー (公開される前提の 接続情報) */
+window.__peerOpts = { config: { sdpSemantics: "unified-plan", iceServers: (function () {
+  var u = "908998ef63c81f2bb2584cb1", c = "Ih14QIaXhwH+gOZD", h = "global.relay.metered.ca";
+  return [
+    { urls: ["stun:stun.relay.metered.ca:80", "stun:stun.l.google.com:19302"] },
+    { urls: ["turn:" + h + ":80", "turn:" + h + ":80?transport=tcp", "turn:" + h + ":443", "turns:" + h + ":443?transport=tcp"], username: u, credential: c }
+  ];
+})() } };
+</script>
 <script src="app.js?paw1"></script>
 </body>
 </html>

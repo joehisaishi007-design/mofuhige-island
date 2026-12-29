@@ -6,3 +6,4 @@
 #pho .chip{flex:0 0 auto;border:0;border-radius:99px;padding:8px 13px;font:inherit;font-weight:700;font-size:13px;background:#f6ead0;color:#5a3a2a}#pho .chip[aria-pressed=true]{background:#2b4fe0;color:#fff}#pho .rowx{display:flex;gap:7px;overflow-x:auto;padding:3px 12px;scrollbar-width:none;touch-action:pan-x}#pho .rowx::-webkit-scrollbar{display:none}#pho .shut{flex:0 0 68px;width:68px;height:68px;border-radius:50%;border:5px solid #fff;background:#e8604a;box-shadow:0 3px 10px #0005}
 #toasts{left:4vw;right:4vw;transform:none;width:auto;max-width:none}.toast{max-width:min(92vw,560px);border-radius:20px;line-height:1.35}
 .kaku-on #toasts{top:calc(124px + var(--sat))}
+@media(min-height:481px){#acts{display:grid;grid-template-columns:auto auto;gap:8px;align-items:stretch}#acts>*+*{margin-top:0!important}#acts .sbtn{text-align:center}}

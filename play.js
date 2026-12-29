@@ -86,7 +86,7 @@ const Park = {
   const pose = (st, q) => { st.pose = q.st ? (q.wk ? "stand" : q.j !== undefined ? "cheer" : "stand") : "sit"; st.speed = q.wk ? 1.2 : 0; };
   Rd.play = function (o, dt) {
     const p = Game.player, r = o.r, a = o.a, q = this.pos(o.id, o.k, o.s, o.u); p.rig.root.rotation.order = "YXZ"; p.rig.root.rotation.x = q.rx || 0; pose(p.st, q); a.amp = Math.max(0, (a.amp || 0) - dt * 0.035); if (r.say[0] && o.t > 1.5 && !o.n) { o.n = 1; UI.toast(r.say[0]); }
-    const S = Game.S; if (o.t > (r.own ? 2 : 6) && !o.wm) { o.wm = 1; const c = S.parks || (S.parks = {}); if (!c[o.id]) { c[o.id] = 1; } if (Rd.mates(o.id).length) S.cnt.parkduo = (S.cnt.parkduo || 0) + 1; Game.checkTasks(); mood(p.st, "happy", 5); }
+    const S = Game.S; if (o.t > (r.own ? 2 : 6) && !o.wm) { o.wm = 1; const c = S.parks || (S.parks = {}); c[o.id] = 1; S.cnt.park = (S.cnt.park || 0) + 1; if (Rd.mates(o.id).length) S.cnt.parkduo = (S.cnt.parkduo || 0) + 1; Game.checkTasks(); mood(p.st, "happy", 5); }
     if (r.st === "tramp" && q.n !== o.jn) { o.jn = q.n; if (Sound.ctx) Sound.tone(150, Sound.now(), 0.22, "sine", 0.12, Sound.sfxGain, { slide: 330 }); } if (r.st === "see") { const s = Math.sign(Rd.tilt(a.amp, o.u)); if (s !== o.sg) { o.sg = s; if (Sound.ctx) Sound.tone(s > 0 ? 190 : 150, Sound.now(), 0.1, "triangle", 0.09, Sound.sfxGain); } }
     if (r.own) { if (o.u > 2.4 && !o.wh) { o.wh = 1; if (Sound.ctx) Sound.tone(700, Sound.now(), 0.9, "sine", 0.05, Sound.sfxGain, { slide: 260 }); } if (o.u > 3.9) { doAct(p.st, "cheer", 1.4); const z = a.Z + 2.75; if (!blockedAt(a.X, z, 0.3)) o.back = { x: a.X, z }; return this.end(); } }
   };

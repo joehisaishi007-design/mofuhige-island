@@ -1,0 +1,105 @@
+"use strict";
+/* 島ごとの 音楽と、波・鳥・虫の声。ぜんぶ その場で つくる 音 (音の ファイルは つかわない) */
+const Music = {
+  /* 数字 = 音かいの 段 (0〜9, a〜e)。. = 休み。8つで 1小節 (L で かえる) */
+  MJ: [0, 2, 4, 5, 7, 9, 11], MN: [0, 2, 3, 5, 7, 8, 11], P5: [0, 2, 4, 7, 9],
+  T: {
+    home: { v: 1.1, n: "もふひげ島の うた", bpm: 104, root: 0, sc: [0, 4, 5, 7, 11], ch: "C C F C C G F C C F C G F C G C", in: "san", cm: "off", pc: "s.s.s.sw", m: ["5.43.123", "5.543.1.", "2345.432", "1...3...", "5.678.54", "3.45.43.", "21234321", "0.......", "7.65.7..", "8.7.5...", "5.31.3..", "4.3.....", "2.35.32.", "1.23.5..", "3.43.31.", "0......."] },
+    kyoto: { n: "竹の 小みち", bpm: 76, root: 2, sc: [0, 1, 5, 7, 8], ch: "C5 C5 F5 F5 C5 G5 F5 C5", in: "koto", cm: "arp", pc: "", m: ["5...3.5.", "8.7.5...", "7...5.7.", "2.3.2...", "5.7.8.a.", "8...6...", "7.5.2.1.", "0......."] },
+    osaka: { n: "くいだおれ マーチ", bpm: 128, root: 0, sc: [0, 2, 4, 7, 9], ch: "C C Am G C F G C", in: "shami", cm: "boom", pc: "k.w.kkw.", m: ["5.53.235", "7.7.5...", "4.54.375", "6.63.6..", "7.75.375", "9.9.7.5.", "6.53.13.", "5..5.5.."] },
+    tokyo: { n: "まちの あかり", bpm: 112, root: 5, sc: "MJ", ch: "F G Em Am Dm G C C", in: "ep", cm: "pop", pc: "k.s.c.sk", m: ["7..9..a.", "8..6.8..", "6..9..8.", "7..5.7..", "8..a..8.", "6..8.b..", "9..7.4..", "7......."] },
+    paris: { v: 1.5, n: "セーヌの ワルツ", bpm: 172, L: 6, root: -3, sc: "MN", ch: "Cm Cm Fm Cm G7 G7 Cm Cm Fm Fm Cm Cm G7 G7 Cm Cm", in: "acc", cm: "waltz", pc: "", m: ["7-..98", "7-..42", "3-..57", "4---..", "4-.6.8", "8-..64", "7-..9.", "b---..", "a-..98", "7-..53", "9-..87", "4---..", "6-.4.6", "8-.9.8", "7-----", "......"] },
+    dutch: { v: 1.3, n: "風車の オルガン", bpm: 190, L: 6, root: 7, sc: "MJ", ch: "C C G G C F G C", in: "organ", cm: "waltz", pc: "", m: ["4.2.4.", "7-..4.", "6.4.6.", "8-..4.", "7.9.7.", "a-..7.", "8.6.4.", "7-...."] },
+    egypt: { n: "すなの キャラバン", bpm: 96, root: 2, sc: [0, 1, 4, 5, 7, 8, 10], ch: "C5 C5 C5 F5 C5 C5 Bb5 C5", in: "oud", cm: "drone", pc: "k.b.k.bb", m: ["0.232.0.", "4...454.", "4.54.2..", "3.5.7...", "7.8.7.4.", "5.4.2.0.", "1.3.6.3.", "0......."] },
+    hokkaido: { n: "ラベンダーの 風", bpm: 96, root: 5, sc: "MJ", ch: "C F C G Am F G C", in: "piano", cm: "arp", pc: "", m: ["4.2.4.7.", "5...7.a.", "9...7.4.", "8......6", "7.9.b.9.", "a.7.5...", "8.6.4.6.", "7......."] },
+    china: { v: 1.2, n: "龍の おどり", bpm: 108, root: 7, sc: "P5", ch: "C C Am Am F C G C", in: "erhu", cm: "arp", pc: "w...w.w.", m: ["5-.7-.5-", "3-.2-...", "4-.5-.7-", "9-.7-...", "9-.a-.9-", "7-.5-.3-", "6-.3-.1-", "0-...-.."] },
+    russia: { v: 1.2, n: "白樺の トロイカ", bpm: 126, root: -3, sc: "MN", ch: "Cm Cm G7 G7 Fm Cm G7 Cm", in: "bala", cm: "boom", pc: "s.s.s.s.", m: ["7.7.4.2.", "4.7.9.7.", "8.8.6.4.", "6.8.a.8.", "a.a.7.5.", "9.7.4.2.", "4.6.8.6.", "7......."] },
+    usa: { n: "ハイウェイの 星", bpm: 126, root: 7, sc: "MJ", ch: "C C F C G F C C", in: "guitar", cm: "boom", pc: "k.c.k.cs", m: ["7.9.b.9.", "7.4.2.4.", "5.7.a.7.", "9.7.4...", "8.6.4.6.", "7.5.3.5.", "4.2.0.2.", "7......."] },
+    mexico: { v: 1.45, n: "ひまわり フィエスタ", bpm: 200, L: 6, root: 5, sc: "MJ", ch: "C C G G G G C C F F C C G G C C", in: "brass", cm: "waltz", pc: "s.sss.", m: ["4.7.9.", "b-.9..", "a.8.6.", "8-....", "6.8.a.", "b-.8..", "9.7.4.", "7-....", "a.a.a.", "9.7.5.", "9.9.9.", "7.4.2.", "4.6.8.", "a.8.6.", "7-..7.", "7-...."] },
+    italy: { n: "レモンの 坂道", bpm: 212, L: 6, root: -3, sc: "MN", ch: "Cm Cm G7 G7 Fm Cm G7 Cm", in: "mand", cm: "waltz", pc: "", m: ["777987", "9-.7..", "6.4.6.", "8-.6..", "a.7.5.", "9.7.4.", "6.8.6.", "7-...."] },
+    india: { n: "ハスの 池", bpm: 88, root: 0, sc: [0, 1, 4, 5, 7, 8, 11], ch: "C5 C5 C5 F5 C5 C5 G5 C5", in: "sitar", cm: "drone", pc: "k.bb.kb.", m: ["0...2.4.", "2.1.0...", "4.5.4.2.", "3...5.7.", "7.8.7.4.", "7.5.4.2.", "4.6.8.6.", "7......."] },
+    australia: { n: "ビーチの ひるね", bpm: 104, root: 2, sc: "MJ", ch: "C G Am F C G F C", in: "guitar", cm: "strum", pc: "s.c.s.cs", m: ["4..2.4..", "6..4.8..", "7..9.7..", "5..3.5..", "9..7.4..", "8..6.4..", "5.7.a.7.", "7......."] },
+    singapore: { n: "みなとの ボサノバ", bpm: 120, root: 0, sc: "MJ", ch: "Dm G C Am Dm G C C", in: "vibes", cm: "bossa", pc: "s.sws.ws", m: ["a..8.5..", "8..6.4..", "9..7.4..", "9..7.5..", "8..a.c..", "b..8.6..", "9..7....", "......4."] },
+    germany: { v: 1.5, n: "森の ポルカ", bpm: 132, root: 5, sc: "MJ", ch: "C G G C F C G C", in: "acc", cm: "boom", pc: "", m: ["7.9.b.9.", "8.6.4...", "6.8.a.8.", "9.7.4...", "a.a.9.7.", "9.b.9.7.", "8.6.4.6.", "7.7.7..."] },
+    savanna: { n: "草原の マリンバ", bpm: 120, root: 0, sc: "P5", ch: "C F C G C F G C", in: "marimba", cm: "afro", pc: "k.bbk.b.", m: ["5.77.5.3", "4.55.7..", "5.77.5.2", "3.66.3..", "7.77.9.7", "9.a9.5..", "6.33.6.8", "5......."] },
+    gala: { n: "はじまりの 海", bpm: 150, L: 6, root: 2, sc: "MJ", ch: "C Am F G C Am F C", in: "flute", cm: "arp", pc: "", m: ["4-..7.", "9-..7.", "a-..7.", "8-....", "b-..9.", "c-..9.", "a-..7.", "7-----"] },
+    mus: { n: "みらいの うみべ", bpm: 116, root: 4, sc: "MJ", ch: "C Em F G Am F G C", in: "vibes", cm: "pop", pc: "k.s.k.s.", m: ["4.7.b.9.", "6.9.b...", "a.c.a.7.", "8...b...", "9.c.b.9.", "a.9.7.5.", "8.b.d.b.", "e......."] },
+    fest: { n: "縁日の よる", bpm: 126, root: 2, sc: [0, 2, 5, 7, 9], ch: "C5 C5 F5 C5 G5 F5 G5 C5", in: "fue", cm: "taiko", pc: "t..tt.t.", m: ["5-5-6-5-", "3-5-...-", "7-7-a-9-", "8-6-5---", "8-8-6-8-", "7-5-2---", "3-5-6-3-", "5-....--"] },
+    spa: { n: "ゆけむり", bpm: 60, root: 5, sc: "P5", ch: "C Am F C C Am G C", in: "bell", cm: "arp", pc: "", m: ["7...5...", "4...7...", "9...5...", "7.......", "a...7...", "9...7...", "6...8...", "5......."] },
+    cook: { n: "コトコト キッチン", bpm: 134, root: 0, sc: "MJ", ch: "C F G C Am F G C", in: "marimba", cm: "boom", pc: "w.s.w.ss", m: ["4.4.2.4.", "5.5.3.5.", "6.6.4.6.", "7.4.7...", "9.9.7.9.", "a.7.5.7.", "8.6.4.6.", "7..7.7.."] },
+    bowl: { n: "ストライク!", bpm: 148, root: 9, sc: "MJ", ch: "C C F F C C G C", in: "guitar", cm: "boogie", pc: "k.c.kkc.", m: ["7.7.9.7.", "4.2.4...", "a.a.7.5.", "7.a.7...", "9.9.b.9.", "7.4.2.4.", "8.6.4.6.", "7..7...."] },
+    kaku: { n: "ぬきあし さしあし", bpm: 108, root: 0, sc: "MN", ch: "Cm Cm G7 G7 Fm Cm G7 Cm", in: "marimba", cm: "sneak", pc: "", m: ["7...4...", "2.4.7...", "6...4...", "8.6.4...", "5...7...", "4.2.0...", "4.6.8.6.", "7......."] },
+    sea: { v: 1.5, n: "いざ 大海原", bpm: 176, L: 6, root: 0, sc: "MJ", ch: "C C F C Am F G C", in: "acc", cm: "waltz", pc: "", m: ["4-..7.", "9-.7..", "a-..9.", "7---..", "c-..b.", "a-.7..", "8-..6.", "7-----"] },
+    newy: { n: "はつはるの まい", bpm: 92, root: 7, sc: [0, 2, 5, 7, 9], ch: "C5 F5 C5 G5 F5 C5 G5 C5", in: "koto", cm: "arp", pc: "t.....w.", m: ["5.8.a.8.", "7.5.2...", "8.a.8.5.", "8.6.3...", "7.9.7.5.", "8.5.3...", "6.8.6.3.", "5......."] },
+  },
+  key: null, i: 0, loop: 0, g: null, ready: 0,
+  prep(t) { if (t.S) return t; t.S = Array.isArray(t.sc) ? t.sc : this[t.sc]; t.L = t.L || 8; t.M = t.m.join(""); t.C = t.ch.split(" ").map(c => { const m = /^([A-G]b?)(m|5|7)?$/.exec(c), r = { C: 0, D: 2, E: 4, F: 5, G: 7, A: 9, Bb: 10, B: 11 }[m[1]]; return { r, t: m[2] === "m" ? [0, 3, 7] : m[2] === "5" ? [0, 7, 12] : m[2] === "7" ? [0, 4, 10] : [0, 4, 7] }; }); return t; },
+  deg(t, c) { const d = parseInt(c, 16), n = t.S.length; return t.S[d % n] + 12 * Math.floor(d / n) + (n === 5 && t.lift !== 0 ? 0 : 0); },
+  /* がっき */
+  V(k, f, s, d, v, to) {
+    const S = Sound, t = (m, e, w, q, o) => S.tone(f * m, s, e, w, v * q, to, o || {}); switch (k) {
+      case "koto": t(1, 1.1, "triangle", 1, { attack: 0.003 }); t(2, 0.5, "sine", 0.35, { attack: 0.003 }); t(3.01, 0.18, "sine", 0.18, { attack: 0.002 }); break;
+      case "shami": case "san": t(1, k === "san" ? 0.5 : 0.32, "sawtooth", 0.42, { attack: 0.003, lp: k === "san" ? 1900 : 2600 }); t(1, 0.4, "triangle", 0.7, { attack: 0.003 }); S.puff(s, { type: "bandpass", f: 1600, q: 0.8, a: 0.002, d: 0.025, v: v * 0.16, to }); break;
+      case "oud": case "sitar": S.tone(f * 0.943, s, 0.07, "triangle", v * 0.5, to, { slide: f, attack: 0.003 }); S.tone(f, s + 0.04, k === "sitar" ? 1.3 : 0.7, "sawtooth", v * 0.38, to, { attack: 0.003, lp: k === "sitar" ? 2600 : 1500 }); S.tone(f, s + 0.04, 0.8, "triangle", v * 0.6, to, { attack: 0.003 }); break;
+      case "guitar": t(1, 0.75, "triangle", 0.95, { attack: 0.003 }); t(1, 0.35, "sawtooth", 0.2, { attack: 0.003, lp: 2200 }); t(2, 0.3, "sine", 0.22, {}); break;
+      case "mand": case "bala": for (let i = 0, n = Math.min(4, Math.max(1, Math.round(d / 0.09))); i < n; i++) S.tone(f, s + i * 0.085, 0.16, "triangle", v * (i ? 0.62 : 1), to, { attack: 0.003 }), S.tone(f * 2, s + i * 0.085, 0.1, "sawtooth", v * 0.14, to, { attack: 0.003, lp: 3200 }); break;
+      case "marimba": t(1, 0.4, "sine", 1.25, { attack: 0.003 }); t(3.98, 0.09, "sine", 0.28, { attack: 0.002 }); break;
+      case "vibes": t(1, 1.2, "sine", 0.95, { attack: 0.004 }); t(4, 0.35, "sine", 0.14, {}); t(2, 0.7, "sine", 0.16, {}); break;
+      case "bell": t(1, 2.6, "sine", 0.9, { attack: 0.006 }); t(2.76, 1.1, "sine", 0.14, {}); t(5.4, 0.4, "sine", 0.05, {}); break;
+      case "ep": t(1, 0.8, "sine", 0.95, { attack: 0.004 }); t(2, 0.5, "triangle", 0.22, {}); t(7, 0.07, "sine", 0.1, {}); break;
+      case "piano": t(1, 1.2, "triangle", 0.9, { attack: 0.004 }); t(2, 0.7, "sine", 0.28, {}); t(3, 0.3, "sine", 0.1, {}); break;
+      case "acc": case "organ": { const e = Math.max(0.16, d * 0.98), a = k === "organ" ? 0.02 : 0.045; S.tone(f, s, e, "sawtooth", v * 0.34, to, { attack: a, lp: 1900 }); S.tone(f * 1.006, s, e, k === "organ" ? "square" : "sawtooth", v * 0.2, to, { attack: a, lp: 1700 }); if (k === "organ") S.tone(f * 2, s, e, "sine", v * 0.35, to, { attack: a }); } break;
+      case "brass": { const e = Math.max(0.18, d * 0.95); S.tone(f * 0.985, s, e, "sawtooth", v * 0.5, to, { attack: 0.03, lp: 1500, slide: f }); S.tone(f, s, e, "triangle", v * 0.4, to, { attack: 0.03 }); } break;
+      case "flute": case "fue": { const e = Math.max(0.2, d * 1.0); S.tone(f * (k === "fue" ? 0.97 : 0.995), s, e, "sine", v * 0.95, to, { attack: k === "fue" ? 0.02 : 0.06, slide: f }); S.tone(f * 2, s, e * 0.8, "sine", v * 0.16, to, { attack: 0.04 }); S.puff(s, { type: "bandpass", f: Math.min(5000, f * 3), q: 1, a: 0.02, d: 0.08, v: v * 0.09, lp: 6000, to }); } break;
+      case "erhu": { const e = Math.max(0.25, d * 1.02); S.tone(f * 0.96, s, e, "sawtooth", v * 0.42, to, { attack: 0.07, lp: 1700, slide: f }); S.tone(f, s, e, "sine", v * 0.45, to, { attack: 0.08 }); } break;
+    }
+  },
+  P(c, s, v, to) { const S = Sound; if (c === "k") S.tone(120, s, 0.16, "sine", v * 1.5, to, { attack: 0.003, slide: 52 }); else if (c === "s") S.puff(s, { type: "highpass", f: 5200, a: 0.004, d: 0.035, v: v * 0.24, lp: 9000, to }); else if (c === "c") S.puff(s, { type: "bandpass", f: 1700, q: 0.8, a: 0.003, d: 0.09, v: v * 0.6, lp: 5000, to }); else if (c === "w") { S.tone(880, s, 0.06, "sine", v * 0.55, to, { attack: 0.002 }); } else if (c === "b") S.tone(270, s, 0.12, "sine", v * 0.85, to, { attack: 0.003, slide: 190 }); else if (c === "t") { S.tone(105, s, 0.34, "sine", v * 1.9, to, { attack: 0.003, slide: 58 }); S.puff(s, { f: 420, a: 0.003, d: 0.05, v: v * 0.5, to }); } },
+  /* ばんそう */
+  comp(t, r, b, s, e, n, to) {
+    const S = Sound, c = t.C[b % t.C.length], h0 = x => S.hz(x + t.root), lo = c.r + t.root > 7 ? c.r - 24 : c.r - 12, L = t.L, bass = (x, v = 0.2, d = 0.42) => S.tone(h0(x), s, d, "triangle", v * n, to, { attack: 0.006, lp: 620 }), ch = (v = 0.055, d = 0.2, w = "triangle") => { for (const x of c.t) S.tone(h0(c.r + x - (c.r > 6 ? 12 : 0)), s, d, w, v * n, to, { attack: 0.008, lp: 2200 }); }; switch (t.cm) {
+      case "boom": if (r === 0) bass(lo); else if (r === 4) bass(lo + 7); if (r % 4 === 2) ch(); break;
+      case "waltz": if (r === 0) bass(b % 2 ? lo + 7 : lo, 0.2, 0.5); if (r === 2 || r === 4) ch(0.05, 0.18); break;
+      case "off": if (r === 0 || r === 4) bass(r ? lo + 7 : lo, 0.18); if (r === 2 || r === 6) ch(0.045, 0.16); break;
+      case "arp": { const A = [0, 7, 12, 7, 16, 7, 12, 7], q = L === 6 ? [0, 7, 12, 16, 12, 7] : A, x = q[r % q.length]; if (r === 0) bass(lo, 0.15, e * L * 0.9); if (r % (t.bpm < 70 ? 2 : 1) === 0) S.tone(h0(lo + 12 + (x === 16 ? 12 + c.t[1] : x)), s, 0.6, "sine", 0.052 * n, to, { attack: 0.006 }); } break;
+      case "pop": if ([0, 3, 6].includes(r)) bass(r === 6 ? lo + 12 : lo, 0.19, 0.26); if (r === 2 || r === 5) ch(0.045, 0.24); break;
+      case "strum": if (r === 0 || r === 5) bass(lo, 0.17); if ([2, 3, 6].includes(r)) c.t.forEach((x, i) => S.tone(h0(c.r + x - (c.r > 6 ? 12 : 0)), s + i * 0.018, 0.3, "triangle", 0.05 * n, to, { attack: 0.003 })); break;
+      case "bossa": if (r === 0 || r === 3) bass(lo, 0.18, 0.3); else if (r === 4 || r === 7) bass(lo + 7, 0.16, 0.3); if ([0, 3, 6].includes((r + b % 2) % 8)) ch(0.042, 0.16, "sine"); break;
+      case "drone": if (r === 0) { S.tone(h0(-12), s, e * L * 1.05, "triangle", 0.1 * n, to, { attack: 0.25, lp: 420 }); S.tone(h0(-5), s, e * L * 1.05, "sine", 0.05 * n, to, { attack: 0.4 }); } if (r === 4) bass(lo, 0.12); break;
+      case "afro": if ([0, 3, 6].includes(r)) bass([lo, lo + 7, lo + 12][r / 3], 0.18, 0.24); if ([1, 4, 7].includes(r)) S.tone(h0(c.r + c.t[r % 3]), s, 0.16, "sine", 0.06 * n, to, { attack: 0.003 }); break;
+      case "taiko": if (r === 0 || r === 4) bass(r ? lo + 7 : lo, 0.13); break; case "boogie": bass(lo + [0, 0, 4, 4, 7, 7, 9, 7][r], 0.16, 0.2); break; case "sneak": if (r === 0) bass(lo, 0.2, 0.16); if (r === 4) bass(lo + 7, 0.16, 0.14); break;
+    }
+  },
+  pick() {
+    const g = Game; if (this.force) return this.force; if (!g.S || !g.player) return "home"; if (Hall.run || g.mode === "concert" || Rd.on && Rd.on.r.k === "horse") return null; if (Eni.on) return Eni.on.k === "cook" ? "cook" : Eni.on.k === "bow" ? "bowl" : Eni.on.k === "mochi" ? null : Eni.on.k === "hane" ? "newy" : "fest"; const P = Place.on; if (P) { const i = String(P.id); if (i === "kitchen") return "cook"; if (/^matsuri/.test(i)) return "fest"; if (/^shogatsu/.test(i)) return "newy"; if (/^bowl/.test(i)) return "bowl"; } if (Kaku.on) return "kaku"; if (Rd.on && Rd.on.r.k === "bath") return "spa"; if (g.ride || typeof Oki !== "undefined" && Oki.on) return "sea"; const I = g.isle && g.isle.id; return I && this.T[I] ? I : "home";
+  },
+  schedule() {
+    const S = Sound, x = S.ctx; if (!x || x.state !== "running") return; if (this.g === null || this.gx !== x) { this.g = x.createGain(); this.gx = x; this.g.gain.value = 1; this.g.connect(S.bgmGain); this.ready = 0; } if (!S.bgmOn) { S.nextT = x.currentTime + 0.1; return; }
+    const k = this.pick(); if (k !== this.want) { this.want = k; this.sw = x.currentTime + 0.75; this.g.gain.cancelScheduledValues(x.currentTime); this.g.gain.setTargetAtTime(0.0001, x.currentTime, 0.18); } if (this.sw) { if (x.currentTime < this.sw) return; this.sw = 0; this.key = k; this.i = 0; this.loop = 0; this.g.gain.cancelScheduledValues(x.currentTime); this.g.gain.setTargetAtTime(1, x.currentTime, 0.08); S.nextT = x.currentTime + 0.12; this.card(k); } if (!this.key) { S.nextT = x.currentTime + 0.1; return; } if (this.sw === undefined) this.sw = 0;
+    const t = this.prep(this.T[this.key]), out = !Place.on && !Room.on && !Eni.on, nt = S.mode === "night" && out && !["fest", "kaku", "bowl", "cook"].includes(this.key), ind = !out && this.T[this.key] && !["fest", "newy", "cook", "bowl"].includes(this.key), e = 60 / (t.bpm * (nt ? 0.8 : 1)) / 2, N = t.M.length, vol = (nt ? 0.72 : ind ? 0.62 : 1) * (t.v || 1); if (S.nextT < x.currentTime) S.nextT = x.currentTime + 0.05;
+    for (; S.nextT < x.currentTime + 0.35; S.nextT += e) { const s = S.nextT, i = this.i, r = i % t.L, b = Math.floor(i / t.L), c = t.M[i], sw = t.cm === "boogie" && r % 2 ? e * 0.28 : 0; const solo = this.loop % 4 === 3 && b < t.C.length / 2; if (c !== "." && c !== "-" && !solo) { let l = 1; while (i + l < N && t.M[i + l] === "-") l++; if (l === 1) while (i + l < N && t.M[i + l] === "." && l < 2) l++; const m = this.deg(t, c) + t.root, sus = l * e; this.V(nt && ["shami", "brass", "acc", "san", "bala", "mand", "organ"].includes(t.in) ? "vibes" : t.in, S.hz(m > 19 ? m - 12 : m), s + sw, sus, 0.21 * vol * (r === 0 ? 1.08 : 0.94), this.g); if (this.loop % 2 === 1 && !nt && r % 4 === 0 && t.S.length === 7) S.tone(S.hz(this.deg(t, Math.max(0, parseInt(c, 16) - 2).toString(16)) + t.root), s, 0.5, "sine", 0.05 * vol, this.g, { attack: 0.02 }); } this.comp(t, r, b, s + sw, e, vol * (nt ? 0.85 : 1), this.g); if (t.pc && !nt) { const q = t.pc[r % t.pc.length]; q !== "." && this.P(q, s + sw, 0.12 * vol * (b % 4 === 3 && r > L4(t) ? 1.15 : 1), this.g); } this.i++; if (this.i >= N) { this.i = 0; this.loop++; } }
+  },
+  /* 曲名を ちいさく 出す */
+  card(k) { const t = this.T[k], g = Game; if (!t || !g.S || !g.S.set || g.S.set.bgm === !1 || !["play", "sit"].includes(g.mode)) return; if (!this.el) { this.el = h("div", { id: "song", "aria-hidden": "true" }); $("hud").append(this.el); } this.el.textContent = `♪ ${t.n}`; this.el.className = "on"; clearTimeout(this.ct); this.ct = setTimeout(() => { this.el.className = ""; }, 3800); const S = g.S, m = S.songs || (S.songs = {}); if (!m[k]) { m[k] = 1; } },
+  /* 波・鳥・虫 */
+  amb(dt) {
+    const S = Sound, x = S.ctx, g = Game, p = g.player; if (!x || x.state !== "running" || !S.sfxOn || !p || !g.S) return; const out = !Place.on && !Room.on && !Eni.on && g.mode !== "concert", s = x.currentTime + 0.05, to = S.sfxGain; if (!out) return; const sh = Math.max(0, shoreAt(p.x, p.z)), near = g.ride ? 1 : clamp(1 - (sh - 1) / 9, 0, 1), nt = World.night;
+    if ((this.w = (this.w || 0) - dt) < 0) { this.w = 3.4 + Math.random() * 2.2; if (near > 0.04) { S.puff(s, { f: 340, f2: 900, a: 1.3, d: 0.5, v: 0.085 * near, lp: 1500, to }); S.puff(s + 1.35, { f: 1100, f2: 320, a: 0.35, d: 1.9, v: 0.1 * near, lp: 2100, to }); } }
+    if ((this.b = (this.b || 2) - dt) < 0 && !g.ride) { this.b = nt < 0.25 ? 3 + Math.random() * 7 : 1.5; if (nt < 0.25) { const f = 2300 + Math.random() * 1500, n = 1 + Math.floor(Math.random() * 4), k = Math.random() < 0.5; for (let i = 0; i < n; i++) S.tone(f * (k ? 1 : 1.25), s + i * 0.13, 0.085, "sine", 0.022, to, { attack: 0.012, slide: f * (k ? 1.35 : 0.88) }); } }
+    if (nt > 0.45 && !g.ride && (this.c = (this.c || 0) - dt) < 0) { this.c = 1.1 + Math.random() * 1.9; const f = 3900 + Math.random() * 500, n = 3 + Math.floor(Math.random() * 3); for (let i = 0; i < n; i++) S.tone(f, s + i * 0.062, 0.045, "sine", 0.011 * nt * (1 - near * 0.5), to, { attack: 0.01 }); }
+  },
+};
+const L4 = t => t.L / 2;
+Sound.schedule = function () { try { Music.schedule(); } catch (e) { if (!Music.err) { Music.err = 1; console.warn("music", e); } } };
+wrapFn(Game, "tickFx", function (f, [dt]) { f(); Music.amb(dt); });
+/* ---- あたらしく なったこと ---- */
+const News = {
+  V: 20261229,
+  L: [["12/29", "島ごとの 音楽", "19の島と、縁日・温泉・料理などに それぞれの 曲。波や 鳥、虫の 声も。"], ["12/29", "おともの どうぶつ", "島の どうぶつを 3かい なでると、いっしょに あるいてくれる。"], ["12/29", "りょうり たいけん", "食べもの屋さんの「つくってみる」で、メニューを じぶんで つくれる。"], ["12/29", "お正月 ひろば", "縁日の おくの 赤い門から。もちつきと はねつき、ふたりでも。"], ["12/29", "しまの ガイド", "肉きゅうメニューから。この島で できることと、足あとの 道あんない。"], ["12/29", "手に もつ おもちゃ", "シャボン玉・花火・たこ など 12しゅるい。"], ["12/28", "せかいの ふく", "島ごとの「ふくやさん」で 28ちゃく。"], ["12/28", "かくれんぼ", "どうぶつを さがす・ともだちと へんしん。"], ["12/28", "公園の 遊具と ボウリング", "ぶらんこ・シーソー・トランポリン・すべり台。"], ["12/28", "温泉と 縁日", "8かしょの お湯と、金魚すくい・しゃてき・わなげ。"], ["12/28", "きねん写真", "ともだちと いっしょに「はい、チーズ!」。おうちに かざれる。"], ["12/28", "のりもの 26しゅるい", "観覧車・気球・ゾウ・人力車 など。"]],
+  open() { const S = Game.S; UI.openPanel("あたらしく なったこと", null, (t, b) => { const r = h("div", { class: "rows" }); let d = ""; for (const [a, n, x] of this.L) { if (a !== d) { d = a; r.append(h("p", { class: "h3" }, a)); } r.append(h("div", { class: "row" }, h("div", { class: "r-main" }, h("h3", null, n), h("p", null, x)))); } b.append(r); }); if (S) { S.news = this.V; Game.save(); } },
+};
+{
+  wrapFn(UI, "menuRows", function (f, [e]) { f(); const nw = Game.S && (Game.S.news || 0) < News.V, m = Game.S.songs || {}, n = Object.keys(m).filter(k => Music.T[k]).length; e.append(h("div", { class: "toggle-row" }, h("span", null, "あたらしく なったこと", nw ? h("span", { class: "tagc" }, "NEW") : "", h("small", null, "さいきんの アップデート")), h("button", { type: "button", class: "btn primary", on: { click: () => { Sound.ui(); UI.closePanel(); News.open(); } } }, "見る")), h("div", { class: "toggle-row" }, h("span", null, "島の 音楽", h("small", null, `いま:「${(Music.T[Music.key] || {}).n || "―"}」 ・ きいた曲 ${n}/${Object.keys(Music.T).length}`)))); });
+  let w = 6, said = 0; wrapFn(Game, "tickFx", function (f, [dt]) { f(); const S = this.S; if (!S || said || this.mode !== "play" || this.busy || UI.panelOpen || UI.talking) return; if ((w -= dt) > 0) return; said = 1; if ((S.news || 0) < News.V) { if (S.cnt && (S.cnt.sold || S.cnt.fish || S.clock > 2880)) UI.toast("あたらしい あそびが ふえたよ! メニューの「あたらしく なったこと」で 見られます", null, "goal"); else S.news = News.V; } });
+}
+TASKS.push({ id: "song15", name: "島の 音楽を 15きょく きく", honey: 3000, test: a => Object.keys(a.songs || {}).length >= 15, prog: a => [Math.min(15, Object.keys(a.songs || {}).length), 15] });

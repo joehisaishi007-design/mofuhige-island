@@ -68,6 +68,7 @@ const Umibe = {
   wrapFn(Game, "moreTargets", function (f, [t]) { f(); const a = Umibe.near(); if (!a || this.mode !== "play") return; const p = this.player; if (Math.hypot(a.X - p.x, a.Z - p.z) < 2.4) t(a.X, a.Z, 1.9, 0, () => ({ type: "umi", a, label: "ながめる", tag: "ながめの ベンチ", x: a.X, y: a.y + 0.9, z: a.Z })); });
   wrapFn(Game, "actMore", function (f, [t]) { return t && t.type === "umi" ? Umibe.sit(t.a) : f(); });
   wrapFn(Game, "toggleSit", function (f) { const t = this.target; return this.mode === "play" && t && t.type === "umi" ? Umibe.sit(t.a) : f(); });
+  wrapFn(Guide, "list", function (f, [id]) { const L = f(), a = ISLE[id] && (World.lands[id] && World.lands[id].done || ISLE[id].home) ? Umibe.build(id) : null, c = Game.S && Game.S.cnt || {}; if (a) L.push({ k: "あそぶ", n: "ながめの ベンチ (海辺)", x: a.X, z: a.Z, done: !!(c.hinode || c.yuhi) }); return L; });
   wrapFn(Tg, "share", function (f) { const s = Game.mode === "sit" && Game.sit; if (s && s.f && s.f.vw) { this.off = 0; this.bd = s.f.p.rot * HP; if (!Game.eye) Game.player.dir = this.bd; return; } return f(); });
   /* お正月の 朝は いつも 晴れ */
   wrapFn(Wx, "at", function (f, [, clock]) { const b = Math.floor((clock % 1440) / 240); return b === 1 && NewYear.on() ? 0 : f(); });

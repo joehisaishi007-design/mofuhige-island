@@ -224,7 +224,7 @@ const Oki = {
     if (s.big) return this.bigGo(s); if (!this.room()) return; if (s.kind === "line") return this.tugGo(s); const mt = this.mate(); if (s.kind === "herd" && mt) return this.askHerd(s); this.netGo(s);
   },
   tugGo(s) {
-    const f = this.F[s.id], pw = f.pow; Net.count && Net.emit("okihold", null, this.on.trip, s.id, 1); s.held = 99; const t = this.on.tug = { s, dx: 1, tug: null }; t.tug = new Tug({ prog: 34, gain: [0, 17, 14, 11, 9, 7.5, 6][pw], fall: 2.4 + pw * 0.35, bad: 26 + pw * 3, calm: [1.2, 2.1], wild: [0.6 + pw * 0.08, 1 + pw * 0.12], on: m => { if (m) { t.dx = Math.random() < 0.5 ? -1 : 1; Sound.bite(); Input.rumble(300, 0.8); t.lp = 0; } else Sound.nibble(); } }); Game.mode = "okitug"; doAct(Game.player.st, "pull", 0); Sound.swing();
+    const f = this.F[s.id], pw = f.pow; Net.count && Net.emit("okihold", null, this.on.trip, s.id, 1); s.held = 99; const t = this.on.tug = { s, dx: 1, tug: null }; t.tug = new Tug({ gr: HD(0.16, 0.3), prog: HD(34, 28), gain: [0, 17, 14, 11, 9, 7.5, 6][pw], fall: 2.4 + pw * 0.35, bad: 26 + pw * 3, calm: [1.2, 2.1], wild: [0.6 + pw * 0.08, 1 + pw * 0.12], on: m => { if (m) { t.dx = Math.random() < 0.5 ? -1 : 1; Sound.bite(); Input.rumble(300, 0.8); t.lp = 0; } else Sound.nibble(); } }); Game.mode = "okitug"; doAct(Game.player.st, "pull", 0); Sound.swing();
   },
   netGo(s) { this.on.net = { s, i: 0, t: 0, sc: [], per: s.kind === "herd" ? 1.35 : 1.15, k: 2.4 }; Game.mode = "okitug"; doAct(Game.player.st, "net", 0); s.held = 99; Net.count && Net.emit("okihold", null, this.on.trip, s.id, 1); },
   bigGo(s) {
@@ -241,7 +241,7 @@ const Oki = {
   tugTick(hit, back, dt) {
     const o = this.on; if (!o) { Game.mode = "play"; return; } const p = Game.player, ax = Input.axis();
     if (o.tug) {
-      const t = o.tug, g = t.tug, s = t.s; g.tick(dt); for (let i = 0; i < (hit ? Math.max(1, Math.min(4, Input.acts)) : 0); i++) { const r = g.tap(); r > 0 ? Sound.pat(Sound.now(), 300 + g.prog * 3, 0.16, 0.07) : r < 0 && (Sound.hit(), Input.buzz(40)); if (g.mad) break; }
+      const t = o.tug, g = t.tug, s = t.s; if (!Game.soft() && g.mad && g.t > 0.3 && !(ax.l > 0.4 && ax.x * -t.dx > 0.35)) g.ten += dt * 26; g.tick(dt); for (let i = 0; i < (hit ? Math.max(1, Math.min(4, Input.acts)) : 0); i++) { const r = g.tap(); r > 0 ? Sound.pat(Sound.now(), 300 + g.prog * 3, 0.16, 0.07) : r < 0 && (Sound.hit(), Input.buzz(40)); if (g.mad) break; }
       const st = g.mad && ax.l > 0.4 && ax.x * -t.dx > 0.35; if (st) { g.prog = Math.min(99, g.prog + dt * 12); g.ten = Math.max(0, g.ten - dt * 26); } const a = g.mad ? "drag" : "pull"; (!p.st.act || p.st.act.pose !== a) && doAct(p.st, a, 0);
       const f = 3.6 - g.prog / 100 * 2, w = this.face + Math.sin(this.on.t * (g.mad ? 8 : 2)) * (g.mad ? 0.35 : 0.12) + (g.mad ? t.dx * 0.25 : 0); s.x = lerp(s.x, this.sh.x + Math.sin(w) * f, 1 - Math.exp(-dt * 6)); s.z = lerp(s.z, this.sh.z + Math.cos(w) * f, 1 - Math.exp(-dt * 6)); s.a = w; this.rope(!0); this.rp[1].visible = !1; this.ropeTo(0, [p.x + Math.sin(this.face) * 0.5, p.y + 1, p.z + Math.cos(this.face) * 0.5], [s.x, WATER_Y, s.z]); if (Math.random() < dt * (g.mad ? 12 : 3)) FX.burst(s.x, WATER_Y + 0.05, s.z, 0xeaf6fa, 4, 1.5, 0.45, 5);
       Mini.show(g.mad ? st ? "いいぞ! そのまま…" : `あばれてる! ${t.dx < 0 ? "→" : "←"} へ いなせ` : g.ten > 60 ? "糸が きれそう!" : "いまだ! れんだ!", g.prog, g.ten, g.mad); Game.fishMad = g.mad;
@@ -249,9 +249,9 @@ const Oki = {
       return;
     }
     if (o.net) {
-      const n = o.net, s = n.s; n.t += dt; n.k = lerp(2.4, 0.45, n.t / n.per); const c = Game.toScreen(s.x, WATER_Y, s.z), gd = Math.abs(n.k - 1) < 0.21; Mini.show(`あみを なげる! ${n.i + 1} / 3`, n.sc.reduce((a, b) => a + b, 0) / 3 * 100, 0, !1); Mini.circle(c[0], c[1], n.k, gd);
+      const n = o.net, s = n.s; n.t += dt; n.k = lerp(2.4, 0.45, n.t / n.per); const c = Game.toScreen(s.x, WATER_Y, s.z), gd = Math.abs(n.k - 1) < HD(0.21, 0.15); Mini.show(`あみを なげる! ${n.i + 1} / 3`, n.sc.reduce((a, b) => a + b, 0) / 3 * 100, 0, !1); Mini.circle(c[0], c[1], n.k, gd);
       const next = v => { n.sc.push(v); n.i++; n.t = 0; n.per *= 0.88; Game.pop(v > 0.9 ? "かんぺき!" : v > 0.5 ? "いいね!" : "おしい!", s.x, 1.2, s.z); v ? (Sound.swing(), doAct(p.st, "netswing", 0.4), FX.burst(s.x, 0.1, s.z, 0xeaf6fa, 14, 2, 0.5, 5)) : Sound.drop(); if (n.i >= 3) { const q = n.sc.reduce((a, b) => a + b, 0) / 3; o.net = null; Mini.hide(); stopAct(p.st); Game.mode = "oki"; s.held = 0; if (q < 0.2) return this.lose(s, "むれに にげられた…"); this.gain(s, Math.max(1, Math.round(s.n * q * (s.kind === "herd" ? 0.35 : 0.8)))); } };
-      if (back) { this.lose(s, "あみを ひきあげた"); return; } if (hit && n.t > 0.15) next(gd ? Math.abs(n.k - 1) < 0.08 ? 1 : 0.7 : 0.15); else if (n.t >= n.per) next(0); return;
+      if (back) { this.lose(s, "あみを ひきあげた"); return; } if (hit && n.t > 0.15) next(gd ? Math.abs(n.k - 1) < HD(0.08, 0.065) ? 1 : 0.7 : 0.15); else if (n.t >= n.per) next(0); return;
     }
     if (o.big) {
       const b = o.big, g = b.tug, s = b.s, m = this.mate(), c = m && m.co && m.co.k === "oki" && m.co.b && m.co.b[0] === b.n ? m.co.b : null; b.t += dt; if (b.over) return; g.tick(dt); for (let i = 0; i < (hit ? Math.max(1, Math.min(4, Input.acts)) : 0); i++) { const r = g.tap(); r > 0 ? Sound.pat(Sound.now(), 260 + g.prog * 3, 0.18, 0.08) : r < 0 && (Sound.hit(), Input.buzz(40)); if (g.mad) break; }

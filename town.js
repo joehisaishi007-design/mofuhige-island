@@ -25,7 +25,7 @@ wrapFn(Game, "addItem", function (f, [id, n = 1]) { const r = f(); if (r && ITEM
 /* ---- ふたりで しごと ---- */
 const JobDuo = {
   on: null, last: 0,
-  ask(id) { UI.closePanel(); if (!Net.count) return; Net.emit("jobinv", null, id); this.begin(id, (Net.list()[0] || {}).name || "ともだち"); UI.toast("ともだちにも 声を かけたよ。ふたりの 点を あわせよう!", null, "goal"); },
+  ask(id) { UI.closePanel(); if (!Net.count) return; if (!Jobs.can(id)) { UI.toast("この しごとは きょうは もう おしまい。また あした!"); return; } Net.emit("jobinv", null, id); this.begin(id, (Net.list()[0] || {}).name || "ともだち"); UI.toast("ともだちにも 声を かけたよ。ふたりの 点を あわせよう!", null, "goal"); },
   begin(id, name) { this.on = { id, name, me: null, fr: null, live: null, at: performance.now() }; Jobs.start(id); },
   got(sc) { const o = this.on; if (!o || o.me !== null) return; o.me = sc; o.end = performance.now(); Net.emit("jobres", null, o.id, sc); this.check(); if (this.on && o.fr === null) UI.toast(`${o.name}の けっかを まっています…`); },
   check() {
@@ -37,6 +37,7 @@ Net.on.jobinv = (f, [id]) => {
   const o = Jobs.J(id); if (!o || JobDuo.on || Jobs.run) return; const c = Jobs.st().cert[o.cert];
   if (!["play", "sit"].includes(Game.mode) || Game.busy || UI.panelOpen || UI.talking) { UI.toast(`${f.name}が 「${o.name}」に さそっている!`, null, "goal"); return; }
   if (!c) { UI.toast(`${f.name}が 「${o.name}」に さそっている! 先に 講習を うけよう`, null, "goal"); return; }
+  if (!Jobs.can(id)) { Net.emit("jobno", null, id); UI.toast(`${f.name}が 「${o.name}」に さそっている! (きょうは もう 3回 はたらいた)`); return; }
   (async () => { const m = Game.mode; Game.mode = "dialog"; Sound.ui(); const n = await UI.ask(f.name, `いっしょに 「${o.name}」の しごとを しよう! ふたりの 点を あわせると メダルが ふえるよ。`, ["やる!", "あとで"], { voice: 1.2, color: "#3f7fc8" }); Game.mode = m; if (n === 0) JobDuo.begin(id, f.name); else Net.emit("jobno", null, id); })();
 };
 Net.on.jobno = (f, [id]) => { if (JobDuo.on && JobDuo.on.id === id) { JobDuo.on = null; UI.toast(`${f.name}は いま 手が はなせないみたい`); } };

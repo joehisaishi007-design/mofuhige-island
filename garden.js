@@ -60,7 +60,7 @@ const Garden = {
   },
   async touch(c) {
     const g = Game, p = g.player; if (g.busy || g.mode !== "play") return; p.dir = Math.atan2(c.x - p.x, c.z - p.z); c.md = "rest"; c.mt = 6; c.dir = Math.atan2(p.x - c.x, p.z - c.z); Sound.talk(c.a.size > 0.9 ? 0.8 : 1.8); const m = Mate.st(), pet = () => { doAct(p.st, "wave", 1); Mate.love(c); }; if (!c.own) { pet(); UI.toast(`${c.of}の ${c.a.name}「${c.a.cry}」`, c.id); return; }
-    g.mode = "dialog"; const n = await UI.ask(Mate.name(c.id), `「${c.a.cry}」 きずな ${"★".repeat(Mate.bond(c.id))}`, ["なでる", "つれていく", "きずな・おくりもの", "やめる"]); g.mode = "play"; if (n === 0) { pet(); const D = m.gp && m.gp.d === g.day ? m.gp : (m.gp = { d: g.day, k: [] }); if (!D.k.includes(c.id)) { D.k.push(c.id); Mate.add(c.id, 1); } } else if (n === 1) { m.on = c.id; Sound.welcome(); UI.toast(`${Mate.name(c.id)}と いっしょに でかけよう`, c.id); this.t = 0; g.save(); } else if (n === 2) Mate.page(c.id);
+    g.mode = "dialog"; const n = await UI.ask(Mate.name(c.id), `「${c.a.cry}」 きずな ${"★".repeat(Mate.bond(c.id))}`, ["なでる", "わざ", "つれていく", "きずな・おくりもの", "やめる"]); g.mode = "play"; if (n === 1) { const L = Mate.TR.filter(q => Mate.lv(c.id) >= q[2]); Mate.trick(c, L[Math.floor(Math.random() * L.length)][0]); c.mt = 6; return; } if (n === 0) { pet(); const D = m.gp && m.gp.d === g.day ? m.gp : (m.gp = { d: g.day, k: [] }); if (!D.k.includes(c.id)) { D.k.push(c.id); Mate.add(c.id, 1); } } else if (n === 2) { m.on = c.id; Sound.welcome(); UI.toast(`${Mate.name(c.id)}と いっしょに でかけよう`, c.id); this.t = 0; g.save(); } else if (n === 3) Mate.page(c.id);
   },
 };
 {

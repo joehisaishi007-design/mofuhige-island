@@ -15,7 +15,7 @@ const Mate = {
   },
   /* のりものの 席に ちょこん。小さく なって、ゆれに あわせて きょろきょろ */
   sitOn(c, q, dt) {
-    if (!c.on) { c.on = 1; c.init = 0; } c.t += dt; c.love = Math.max(0, c.love - dt); c.spin = Math.max(0, c.spin - dt); c.idle = 0; const slp = q.sl || 0, sz = c.a.size, k = Math.min(q.k, (q.m || 0.72) / Math.max(0.3, c.h), (q.m || 0.72) * 1.15 / sz), joy = c.love > 0 ? Math.abs(Math.sin(c.love * 9)) * 0.14 : 0, lk = Math.sin(c.t * 0.45) * Math.sin(c.t * 0.19 + 1) * 0.7 * (1 - slp);
+    if (!c.on) { c.on = 1; c.init = 0; } c.t += dt; c.love = Math.max(0, c.love - dt); c.spin = Math.max(0, c.spin - dt); c.idle = 0; const slp = q.sl || 0, sz = c.a.size, k = Math.min(q.k, (q.m || 0.72) / Math.max(0.3, c.h), (q.m || 0.72) * 1.15 / sz), joy = c.love > 0 ? Math.abs(Math.sin(c.love * 9)) * 0.14 : 0, lk = Math.sin(c.t * 0.45) * Math.sin(c.t * 0.19 + 1) * 0.7 * (q.st ? 0 : 1 - slp);
     c.x = q.x; c.y = q.y; c.z = q.z; c.dir = q.d; c.root.scale.setScalar(c.s0 * k); c.root.position.set(q.x, q.y, q.z); c.root.rotation.set(q.rx || 0, q.d + lk + (c.spin > 0 ? smooth(1 - c.spin / 0.9) * TAU : 0), 0, "YXZ"); c.body.position.y = joy / sz - slp * c.h / sz * 0.16; c.body.scale.set(1, 1 + Math.sin(c.t * (slp ? 1.1 : 1.9)) * 0.02 - slp * 0.07, 1); c.body.rotation.set(0, 0, c.love > 0 ? Math.sin(c.love * 8) * 0.08 : Math.sin(c.t * 1.3) * 0.03); if (!c.hop) for (const l of c.legs) l.rotation.x = -slp * 1.2;
   },
   /* その子の シリーズの いすや ラグが ちかくに あると、そこで くつろぐ */

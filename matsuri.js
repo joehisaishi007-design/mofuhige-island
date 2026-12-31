@@ -4,7 +4,7 @@ const Eni = {
   on: null, IS: { home: [[8, 24], "もふひげ"], kyoto: [[-16, 26], "祇園ぐま"], osaka: [[-22, 24], "なにわ"], tokyo: [[8, 30], "下町"] },
   G: {
     kin: { name: "金魚すくい", fee: 100, how: "ゆびで ポイを うごかして、金魚の 下で はなすと すくう。いそいで うごかすと 紙が やぶれるよ!", key: "うごかす → ボタンで ポイを 入れる・すくう", top: 12, mid: 5, prize: "en_kingyo", unit: "ひき" },
-    sha: { name: "しゃてき", fee: 100, how: "ねらった ところを タップ! 大きな けいひんは、なんども あてて たおそう。たまは 8つ。", key: "うごかす → ボタンで うつ", top: 12, mid: 6, prize: "en_shateki", unit: "てん" },
+    sha: { name: "しゃてき", fee: 100, how: "ねらった ところを タップ! 大きな けいひんは、なんども あてて たおそう。たまは 8つ。", key: "うごかす → ボタンで うつ", top: 11, mid: 6, prize: "en_shateki", unit: "てん" },
     wa: { name: "わなげ", fee: 100, how: "わっかを 下から 上へ シュッと はらって なげよう。とおい ぼうほど てんが 高い。わっかは 6つ。", key: "うごかす → ボタンで なげる", top: 18, mid: 9, prize: "en_wanage", unit: "てん" },
   },
   room(isle) { return Inn.R["matsuri_" + isle]; },
